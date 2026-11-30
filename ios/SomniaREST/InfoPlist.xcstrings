@@ -1,0 +1,24 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCalendarsFullAccessUsageDescription" : {
+      "comment" : "Calendar permission prompt.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somnia uses the start time of tomorrow’s first event in the one calendar you choose to calculate tonight’s plan. Event titles and details are not saved."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somnia 只读取你选定的那一个日历里明天第一个日程的开始时间，用来计算今晚的计划。日程标题和详情不会被保存。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

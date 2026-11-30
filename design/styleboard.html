@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somnia REST · 视觉风格方向对比</title>
+<style>
+/* ↓ 内联自 design/tokens.css（保持同步）↓ */
+/* Somnia REST — 视觉风格 Design Tokens
+   四个风格方向，通过 <html data-theme="..."> 切换。
+   所有 text/bg 组合均已通过 WCAG AA 及以上验证。 */
+
+:root {
+  /* 间距：8pt 栅格 */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+
+  /* 字号阶梯：正文 ≥16pt，标签 ≥11pt */
+  --fs-caption: 12px; --fs-label: 13px; --fs-body: 16px;
+  --fs-title: 20px;   --fs-h2: 26px;    --fs-h1: 34px;  --fs-display: 44px;
+
+  /* 圆角 */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-full: 999px;
+
+  /* 触控目标：iOS 44pt 最小 */
+  --touch-min: 44px;
+
+  --font-sans: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-serif: "New York", "Iowan Old Style", Georgia, serif;
+}
+
+/* ─── A · Moonlit Ink 月光墨 ─────────────────────────────
+   延续现有 demo 的克制编辑感，加入夜空靛蓝。最静谧，最不打扰。 */
+[data-theme="moonlit"] {
+  --bg:            #0E1320;
+  --surface:       #19202F;
+  --surface-raised:#232B3D;
+  --border:        #2C3549;
+  --text:          #EEF1F8;   /* 16.40:1 AAA */
+  --text-secondary:#99A3BA;   /*  7.33:1 AAA */
+  --accent:        #8FA9DB;   /*  7.83:1 AAA */
+  --accent-quiet:  #2A3550;
+  --on-accent:     #0E1320;
+  --success:       #7FBFA8;
+  --warn:          #D9A46B;
+  --glow: radial-gradient(120% 80% at 50% 0%, #1E2942 0%, #0E1320 62%);
+  --font-display: var(--font-serif);
+}
+
+/* ─── B · Warm Dusk 暖暮 ─────────────────────────────────
+   陶土与琥珀。暖色本身就是低蓝光信号，与"该睡了"语义一致。最温馨。 */
+[data-theme="dusk"] {
+  --bg:            #1A1512;
+  --surface:       #262019;
+  --surface-raised:#332A21;
+  --border:        #3E332A;
+  --text:          #F5EDE3;   /* 15.61:1 AAA */
+  --text-secondary:#B0A091;   /*  7.14:1 AAA */
+  --accent:        #E5A063;   /*  8.22:1 AAA */
+  --accent-quiet:  #3A2A1D;
+  --on-accent:     #1A1512;
+  --success:       #A8B87F;
+  --warn:          #D98D6B;
+  --glow: radial-gradient(120% 80% at 50% 0%, #2E2018 0%, #1A1512 62%);
+  --font-display: var(--font-serif);
+}
+
+/* ─── C · Lavender Hush 薰衣草静 ─────────────────────────
+   雾感薰衣草。最柔软，情绪包容度最高，适合"没做到也没关系"的语气。 */
+[data-theme="lavender"] {
+  --bg:            #15131E;
+  --surface:       #211D2E;
+  --surface-raised:#2C2740;
+  --border:        #38314D;
+  --text:          #EFECF7;   /* 15.75:1 AAA */
+  --text-secondary:#A099B8;   /*  6.77:1 AA  */
+  --accent:        #B9A8E0;   /*  8.52:1 AAA */
+  --accent-quiet:  #2F2842;
+  --on-accent:     #15131E;
+  --success:       #93C4B4;
+  --warn:          #D9A9BC;
+  --glow: radial-gradient(120% 80% at 50% 0%, #272038 0%, #15131E 62%);
+  --font-display: var(--font-sans);
+}
+
+/* ─── D · Paper Moon 纸月 ────────────────────────────────
+   暖白纸 + 石墨字。唯一浅色方向，用于白天/傍晚做计划的场景。 */
+[data-theme="paper"] {
+  --bg:            #FAF7F1;
+  --surface:       #FFFFFF;
+  --surface-raised:#F3EEE4;
+  --border:        #E2DACB;
+  --text:          #2A2825;   /* 13.75:1 AAA */
+  --text-secondary:#6B665E;   /*  5.33:1 AA  */
+  --accent:        #8A5A2B;   /*  5.49:1 AA  */
+  --accent-quiet:  #F0E4D2;
+  --on-accent:     #FFFFFF;
+  --success:       #4F7A5E;
+  --warn:          #A85F3C;
+  --glow: radial-gradient(120% 80% at 50% 0%, #FFFCF6 0%, #FAF7F1 62%);
+  --font-display: var(--font-serif);
+}
+</style>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #E8E6E1;
+    font-family: -apple-system, "SF Pro Text", "PingFang SC", system-ui, sans-serif;
+    color: #2A2825;
+    padding: 40px 24px 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page-head { max-width: 1500px; margin: 0 auto 40px; }
+  .page-head h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+  .page-head p { font-size: 15px; color: #6B665E; margin-top: 8px; max-width: 720px; line-height: 1.6; }
+  .legend { display: flex; gap: 20px; margin-top: 18px; flex-wrap: wrap; font-size: 12px; color: #6B665E; }
+  .legend span { background: #FAF9F6; border: 1px solid #D6D2C9; border-radius: 999px; padding: 5px 12px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(318px, 1fr));
+    gap: 28px;
+    max-width: 1500px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .col {
+    background: #FAF9F6;
+    border: 1px solid #D6D2C9;
+    border-radius: 20px;
+    padding: 22px;
+  }
+  .col-head { margin-bottom: 18px; }
+  .tag {
+    display: inline-block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #8A857C; margin-bottom: 8px;
+  }
+  .col-head h2 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+  .col-head h2 em { font-style: normal; color: #8A857C; font-weight: 400; font-size: 15px; margin-left: 8px; }
+  .col-head .desc { font-size: 13.5px; color: #6B665E; line-height: 1.6; margin-top: 8px; }
+
+  .swatches { display: flex; gap: 6px; margin: 16px 0 18px; }
+  .sw { flex: 1; height: 40px; border-radius: 7px; border: 1px solid rgba(0,0,0,.08); position: relative; }
+  .sw::after {
+    content: attr(data-n); position: absolute; bottom: -16px; left: 0;
+    font-size: 9.5px; color: #8A857C; letter-spacing: .02em;
+  }
+  .swatches { margin-bottom: 30px; }
+
+  /* ── 手机模型 ───────────────────────── */
+  .phone {
+    width: 100%; max-width: 300px; margin: 0 auto;
+    border-radius: 34px; overflow: hidden;
+    background: var(--bg);
+    border: 8px solid #1C1B19;
+    box-shadow: 0 14px 34px rgba(0,0,0,.22);
+    color: var(--text);
+    font-family: var(--font-sans);
+  }
+  .screen { background: var(--glow); min-height: 520px; display: flex; flex-direction: column; }
+  .statusbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 20px 4px; font-size: 11.5px; font-weight: 600; color: var(--text);
+  }
+  .statusbar .icons { display: flex; gap: 4px; align-items: center; opacity: .85; }
+  .body { padding: 18px 20px 22px; flex: 1; display: flex; flex-direction: column; }
+
+  .eyebrow {
+    font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--text-secondary); margin-bottom: 12px;
+  }
+  .h1 {
+    font-family: var(--font-display);
+    font-size: 27px; line-height: 1.16; letter-spacing: -0.015em; font-weight: 600;
+  }
+  .sub { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; margin-top: 9px; }
+
+  .card {
+    background: var(--surface); border-radius: 18px; padding: 18px;
+    margin-top: 20px; border: 1px solid var(--border);
+  }
+  .card .lbl { font-size: 11.5px; color: var(--text-secondary); letter-spacing: .04em; }
+  .card .big {
+    font-family: var(--font-display);
+    font-size: 40px; font-weight: 600; letter-spacing: -0.03em; margin-top: 5px; line-height: 1;
+  }
+  .card .meta { font-size: 11.5px; color: var(--text-secondary); margin-top: 10px; }
+
+  .row {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 13px 16px; margin-top: 10px;
+  }
+  .row .k { font-size: 13px; }
+  .row .v { font-size: 13px; color: var(--text-secondary); }
+
+  .spacer { flex: 1; min-height: 18px; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+    font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
+  }
+  .btn.quiet {
+    background: transparent; color: var(--text-secondary);
+    font-weight: 500; min-height: 40px; margin-top: 4px; font-size: 13px;
+  }
+  .btn.outline {
+    background: transparent; border: 1px solid var(--border); color: var(--text);
+  }
+
+  /* Shield 迷你屏 */
+  .shield { margin-top: 18px; }
+  .shield-label { font-size: 11px; color: #8A857C; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 9px; }
+  .shield-screen {
+    background: var(--bg); border-radius: 20px; padding: 26px 22px;
+    border: 1px solid var(--border); text-align: center; color: var(--text);
+    font-family: var(--font-sans);
+  }
+  .shield-screen .moon { color: var(--accent); margin-bottom: 14px; }
+  .shield-screen .t { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  .shield-screen .d { font-size: 12.5px; color: var(--text-secondary); margin-top: 8px; line-height: 1.55; }
+  .shield-screen .btn { margin-top: 18px; min-height: 42px; font-size: 13.5px; }
+
+  /* 评估 */
+  .rate { margin-top: 22px; border-top: 1px solid #E4E0D7; padding-top: 16px; }
+  .rate-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .rate-row .rk { font-size: 12px; color: #6B665E; width: 52px; flex-shrink: 0; }
+  .dots { display: flex; gap: 4px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #DBD6CC; }
+  .dot.on { background: #4A463F; }
+  .note { font-size: 12.5px; line-height: 1.65; color: #55514A; margin-top: 12px; }
+  .note b { font-weight: 600; color: #2A2825; }
+  .note.risk { color: #8A5A2B; }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>Somnia REST · 视觉风格方向对比</h1>
+  <p>同一屏（Tonight, planned）+ 同一个 Shield 拦截屏，套用四套配色方向。所有 text/background 组合已通过 WCAG AA 及以上对比度校验，可直接用于实现。</p>
+  <div class="legend">
+    <span>设备框 393×852pt（iPhone 15 Pro）等比缩放</span>
+    <span>Token 源文件：design/tokens.css</span>
+    <span>切换方式：&lt;html data-theme="..."&gt;</span>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- ══ A · Moonlit Ink ══ -->
+  <div class="col" data-theme="moonlit">
+    <div class="col-head">
+      <div class="tag">方向 A · data-theme="moonlit"</div>
+      <h2>Moonlit Ink<em>月光墨</em></h2>
+      <div class="desc">延续现有 demo 的黑白编辑感，把纯黑换成夜空靛蓝。最克制、最不打扰的一版，衬线标题带来一点"读一本书然后睡觉"的味道。</div>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:#0E1320" data-n="bg"></div>
+      <div class="sw" style="background:#19202F" data-n="surface"></div>
+      <div class="sw" style="background:#2C3549" data-n="border"></div>
+      <div class="sw" style="background:#8FA9DB" data-n="accent"></div>
+      <div class="sw" style="background:#EEF1F8" data-n="text"></div>
+    </div>
+
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>22:14</span><span class="icons">
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="1"/><rect x="4" y="5" width="2.5" height="6" rx="1"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="1"/><rect x="12" y="0" width="2.5" height="11" rx="1"/></svg>
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="12" height="7" rx="2"/><path d="M15 4.5v2"/></svg>
+      </span></div>
+      <div class="body">
+        <div class="eyebrow">Wednesday, 9 Sept</div>
+        <div class="h1">Tonight, planned.</div>
+        <div class="sub">One less thing to decide at the end of the day.</div>
+        <div class="card">
+          <div class="lbl">Your REST deadline</div>
+          <div class="big">11:50 pm</div>
+          <div class="meta">Wed, 9 Sept · 20 min wind-down</div>
+        </div>
+        <div class="row"><span class="k">First commitment</span><span class="v">8:30 am</span></div>
+        <div class="spacer"></div>
+        <div class="btn">Begin REST Mode now</div>
+        <div class="btn quiet">Adjust tonight's plan</div>
+      </div>
+    </div></div>
+
+    <div class="shield">
+      <div class="shield-label">Shield 拦截屏</div>
+      <div class="shield-screen">
+        <div class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg></div>
+        <div class="t">This can wait until morning.</div>
+        <div class="d">You set 11:50 pm for yourself tonight.</div>
+        <div class="btn">Close app</div>
+        <div class="btn quiet">I need this right now</div>
+      </div>
+    </div>
+
+    <div class="rate">
+      <div class="rate-row"><span class="rk">静谧</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></div>
+      <div class="rate-row"><span class="rk">温馨</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span></div>
+      <div class="note"><b>适合：</b>把产品定位在"克制的工具"而非"陪伴型 App"。与现有 demo 的视觉延续性最强，改版成本最低。</div>
+      <div class="note risk"><b>风险：</b>冷色调偏理性，Supportive 语气的安慰文案配上冷蓝可能显得疏离。</div>
+    </div>
+  </div>
+
+  <!-- ══ B · Warm Dusk ══ -->
+  <div class="col" data-theme="dusk">
+    <div class="col-head">
+      <div class="tag">方向 B · data-theme="dusk"</div>
+      <h2>Warm Dusk<em>暖暮</em></h2>
+      <div class="desc">陶土与琥珀。暖色本身就是"低蓝光 / 该睡了"的生理信号，配色和产品要传达的意思是同一件事，语义最自洽。</div>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:#1A1512" data-n="bg"></div>
+      <div class="sw" style="background:#262019" data-n="surface"></div>
+      <div class="sw" style="background:#3E332A" data-n="border"></div>
+      <div class="sw" style="background:#E5A063" data-n="accent"></div>
+      <div class="sw" style="background:#F5EDE3" data-n="text"></div>
+    </div>
+
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>22:14</span><span class="icons">
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="1"/><rect x="4" y="5" width="2.5" height="6" rx="1"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="1"/><rect x="12" y="0" width="2.5" height="11" rx="1"/></svg>
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="12" height="7" rx="2"/><path d="M15 4.5v2"/></svg>
+      </span></div>
+      <div class="body">
+        <div class="eyebrow">Wednesday, 9 Sept</div>
+        <div class="h1">Tonight, planned.</div>
+        <div class="sub">One less thing to decide at the end of the day.</div>
+        <div class="card">
+          <div class="lbl">Your REST deadline</div>
+          <div class="big">11:50 pm</div>
+          <div class="meta">Wed, 9 Sept · 20 min wind-down</div>
+        </div>
+        <div class="row"><span class="k">First commitment</span><span class="v">8:30 am</span></div>
+        <div class="spacer"></div>
+        <div class="btn">Begin REST Mode now</div>
+        <div class="btn quiet">Adjust tonight's plan</div>
+      </div>
+    </div></div>
+
+    <div class="shield">
+      <div class="shield-label">Shield 拦截屏</div>
+      <div class="shield-screen">
+        <div class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg></div>
+        <div class="t">This can wait until morning.</div>
+        <div class="d">You set 11:50 pm for yourself tonight.</div>
+        <div class="btn">Close app</div>
+        <div class="btn quiet">I need this right now</div>
+      </div>
+    </div>
+
+    <div class="rate">
+      <div class="rate-row"><span class="rk">静谧</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></div>
+      <div class="rate-row"><span class="rk">温馨</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></div>
+      <div class="note"><b>适合：</b>最贴合"温馨"这个要求，也最能软化 Shield 拦截屏的对抗感——琥珀色的按钮读起来像一盏灯，不像一道门禁。<b>我推荐这一版作为主方向。</b></div>
+      <div class="note risk"><b>风险：</b>暖橙容易被当成"警告色"，Progress 页做数据可视化时要小心别让正常状态看起来像报错。</div>
+    </div>
+  </div>
+
+  <!-- ══ C · Lavender Hush ══ -->
+  <div class="col" data-theme="lavender">
+    <div class="col-head">
+      <div class="tag">方向 C · data-theme="lavender"</div>
+      <h2>Lavender Hush<em>薰衣草静</em></h2>
+      <div class="desc">雾感薰衣草与雾玫瑰。四版里情绪包容度最高的一版，最撑得住"一晚没做到不会抹杀你的进步"这类文案。</div>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:#15131E" data-n="bg"></div>
+      <div class="sw" style="background:#211D2E" data-n="surface"></div>
+      <div class="sw" style="background:#38314D" data-n="border"></div>
+      <div class="sw" style="background:#B9A8E0" data-n="accent"></div>
+      <div class="sw" style="background:#EFECF7" data-n="text"></div>
+    </div>
+
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>22:14</span><span class="icons">
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="1"/><rect x="4" y="5" width="2.5" height="6" rx="1"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="1"/><rect x="12" y="0" width="2.5" height="11" rx="1"/></svg>
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="12" height="7" rx="2"/><path d="M15 4.5v2"/></svg>
+      </span></div>
+      <div class="body">
+        <div class="eyebrow">Wednesday, 9 Sept</div>
+        <div class="h1">Tonight, planned.</div>
+        <div class="sub">One less thing to decide at the end of the day.</div>
+        <div class="card">
+          <div class="lbl">Your REST deadline</div>
+          <div class="big">11:50 pm</div>
+          <div class="meta">Wed, 9 Sept · 20 min wind-down</div>
+        </div>
+        <div class="row"><span class="k">First commitment</span><span class="v">8:30 am</span></div>
+        <div class="spacer"></div>
+        <div class="btn">Begin REST Mode now</div>
+        <div class="btn quiet">Adjust tonight's plan</div>
+      </div>
+    </div></div>
+
+    <div class="shield">
+      <div class="shield-label">Shield 拦截屏</div>
+      <div class="shield-screen">
+        <div class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg></div>
+        <div class="t">This can wait until morning.</div>
+        <div class="d">You set 11:50 pm for yourself tonight.</div>
+        <div class="btn">Close app</div>
+        <div class="btn quiet">I need this right now</div>
+      </div>
+    </div>
+
+    <div class="rate">
+      <div class="rate-row"><span class="rk">静谧</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></div>
+      <div class="rate-row"><span class="rk">温馨</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></div>
+      <div class="note"><b>适合：</b>如果用户测试显示 Supportive 语气使用率最高，这一版和它最搭。柔和的紫在深夜看眼睛负担小。</div>
+      <div class="note risk"><b>风险：</b>薰衣草紫是冥想类 App（Calm / Headspace）的高度共用色，差异化弱，容易被读成"又一个正念 App"，而这恰好模糊了你们"不是睡眠追踪、是行为干预"的定位。</div>
+    </div>
+  </div>
+
+  <!-- ══ D · Paper Moon ══ -->
+  <div class="col" data-theme="paper">
+    <div class="col-head">
+      <div class="tag">方向 D · data-theme="paper"</div>
+      <h2>Paper Moon<em>纸月</em></h2>
+      <div class="desc">唯一的浅色方向，暖白纸配石墨字。注意一个容易被忽略的事实：<b>用户做计划通常是在白天或傍晚，不是在深夜。</b></div>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:#FAF7F1" data-n="bg"></div>
+      <div class="sw" style="background:#FFFFFF" data-n="surface"></div>
+      <div class="sw" style="background:#E2DACB" data-n="border"></div>
+      <div class="sw" style="background:#8A5A2B" data-n="accent"></div>
+      <div class="sw" style="background:#2A2825" data-n="text"></div>
+    </div>
+
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>18:02</span><span class="icons">
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="1"/><rect x="4" y="5" width="2.5" height="6" rx="1"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="1"/><rect x="12" y="0" width="2.5" height="11" rx="1"/></svg>
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="12" height="7" rx="2"/><path d="M15 4.5v2"/></svg>
+      </span></div>
+      <div class="body">
+        <div class="eyebrow">Wednesday, 9 Sept</div>
+        <div class="h1">Tonight, planned.</div>
+        <div class="sub">One less thing to decide at the end of the day.</div>
+        <div class="card">
+          <div class="lbl">Your REST deadline</div>
+          <div class="big">11:50 pm</div>
+          <div class="meta">Wed, 9 Sept · 20 min wind-down</div>
+        </div>
+        <div class="row"><span class="k">First commitment</span><span class="v">8:30 am</span></div>
+        <div class="spacer"></div>
+        <div class="btn">Begin REST Mode now</div>
+        <div class="btn quiet">Adjust tonight's plan</div>
+      </div>
+    </div></div>
+
+    <div class="shield">
+      <div class="shield-label">Shield 拦截屏（浅色方向此屏仍须切深色，见下）</div>
+      <div class="shield-screen">
+        <div class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg></div>
+        <div class="t">This can wait until morning.</div>
+        <div class="d">You set 11:50 pm for yourself tonight.</div>
+        <div class="btn">Close app</div>
+        <div class="btn quiet">I need this right now</div>
+      </div>
+    </div>
+
+    <div class="rate">
+      <div class="rate-row"><span class="rk">静谧</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></span></div>
+      <div class="rate-row"><span class="rk">温馨</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></div>
+      <div class="note"><b>适合：</b>不适合单独用，但适合作为白天/傍晚"规划态"的浅色搭档，和 A 或 B 组成一套双模主题。</div>
+      <div class="note risk"><b>风险：</b>如果全程用浅色，深夜的 Shield 拦截屏会是一整块高亮度白光糊在脸上，这是产品级的体验事故，不只是审美问题。</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

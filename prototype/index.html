@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="moonlit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somnia REST · 高保真原型画板 (15 屏 / 4 主题)</title>
+<link rel="stylesheet" href="../design/tokens.css">
+<link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+
+<!-- ══════════════ 图标精灵（内联 SVG，stroke 1.5，继承 currentColor） ══════════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.4V12l3.1 1.9"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6 9.8 17.4 19 6.9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M5.5 9.5 12 16l6.5-6.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19.5 12H4.8M10.8 6 4.8 12l6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 6v6.1c0 4.3-2.9 7.4-7 8.7-4.1-1.3-7-4.4-7-8.7V6Z"/><path d="M9.3 12.1l1.9 1.9 3.5-3.9"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.4" width="15" height="10.1" rx="3.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9.4a6 6 0 1 0-12 0c0 4.9-2 6.4-2 6.4h16s-2-1.5-2-6.4Z"/><path d="M13.7 19.1a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.1 3.6h2.8l1.5 3.9-2 1.5a12.3 12.3 0 0 0 5.6 5.6l1.5-2 3.9 1.5v2.8a2 2 0 0 1-2.2 2C10.6 18.4 5.6 13.4 4.9 5.8a2 2 0 0 1 2.2-2.2Z"/></symbol>
+  <symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="7"/><path d="M12 10.2v3.4l2.2 1.4M5.2 4.6 3 6.7M18.8 4.6 21 6.7"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M20.4 12.1c0 4.1-3.7 7.5-8.4 7.5a10 10 0 0 1-2.6-.34L4.6 20.8l1.2-3.4a7.1 7.1 0 0 1-2.2-5.3c0-4.1 3.8-7.5 8.4-7.5s8.4 3.4 8.4 7.5Z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 3.8 3.6 6v13.6L9 17.4l6 2.2 5.4-2.2V3.8L15 6Z"/><path d="M9 3.8v13.6M15 6v13.6"/></symbol>
+  <symbol id="i-transit" viewBox="0 0 24 24"><rect x="5" y="3.4" width="14" height="13" rx="3.4"/><path d="M5 11h14M8.2 20.6l1.6-4.2M15.8 20.6l-1.6-4.2"/><circle cx="8.8" cy="13.7" r=".95" fill="currentColor" stroke="none"/><circle cx="15.2" cy="13.7" r=".95" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5.2" width="18" height="13.6" rx="3.4"/><circle cx="9" cy="11" r="2.1"/><path d="M5.9 16.3a3.6 3.6 0 0 1 6.2 0M14.6 10.2h4.1M14.6 13.6h4.1"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3.4" y="6.4" width="17.2" height="13.2" rx="4"/><circle cx="12" cy="13" r="3.6"/><circle cx="17.3" cy="9.9" r=".95" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9.2 17.4V5.4l9.6-2v12"/><ellipse cx="6.7" cy="17.6" rx="2.5" ry="2.2"/><ellipse cx="16.3" cy="15.4" rx="2.5" ry="2.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="4.4"/><path d="m10.3 9.2 4.9 2.8-4.9 2.8Z"/></symbol>
+  <symbol id="i-forum" viewBox="0 0 24 24"><path d="M15.4 11.9c0 2.6-2.5 4.8-5.6 4.8a7.2 7.2 0 0 1-1.8-.22L4.7 17.7l.8-2.3a4.6 4.6 0 0 1-1.7-3.5c0-2.6 2.5-4.8 5.6-4.8s6 2.2 6 4.8Z"/><path d="M17.6 8.9c1.4.9 2.3 2.3 2.3 3.9 0 1.1-.4 2.1-1.2 3l.8 2.2-2.7-1"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M8.4 8.4h7.2a5.5 5.5 0 0 1 5.4 6.5l-.4 2.2a2.4 2.4 0 0 1-4.3 1l-1.3-1.7H9l-1.3 1.7a2.4 2.4 0 0 1-4.3-1l-.4-2.2A5.5 5.5 0 0 1 8.4 8.4Z"/><path d="M7 11.4v3M5.5 12.9h3M15.6 12h.01M17.6 14h.01"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.8 4.4h2.3l2.3 10.3h9.4l2.2-7.3H6.5"/><circle cx="9.6" cy="19" r="1.6"/><circle cx="16.4" cy="19" r="1.6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3.5 18.8V9.2M3.5 13.6h17M20.5 18.8v-5.2a4 4 0 0 0-4-4H9.9v4"/><circle cx="7.1" cy="11.3" r="1.9"/></symbol>
+  <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 3.4v3.9M5.4 10 4 8.6M18.6 10 20 8.6M2.8 17h18.4M6.4 17a5.6 5.6 0 0 1 11.2 0"/><path d="M9.4 20.6h5.2"/></symbol>
+  <symbol id="i-leave" viewBox="0 0 24 24"><path d="M14 3.6H6.6a2 2 0 0 0-2 2v12.8a2 2 0 0 0 2 2H14"/><path d="M11 12h9.4M16.9 8.5 20.4 12l-3.5 3.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4.6h11.4l-2.1 3.7 2.1 3.7H6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7.6 20v-5.6M12 20V8.2M16.4 20v-8.6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6 17 17M7 7 5.4 5.4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5.2M12 7.9h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.4 13.7 9 19.2 10.7 13.7 12.4 12 18 10.3 12.4 4.8 10.7 10.3 9Z"/><path d="M18.6 3.4v3M17.1 4.9h3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 12c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0 3.2-3.2 4.8 0 3.2 3.2 4.6 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4.3L19.4 8.9a2.1 2.1 0 0 0 0-3l-1.3-1.3a2.1 2.1 0 0 0-3 0L4 15.7Z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.4" r="7.4"/><path d="M12 9.6v3.8h3.2M9.6 2.8h4.8"/></symbol>
+</defs></svg>
+
+<!-- ══════════════════════════ 画板顶栏：主题切换 ══════════════════════════ -->
+<header class="toolbar">
+  <div class="toolbar-brand">
+    <b>Somnia REST</b>
+    <span>高保真交互原型 · 15 屏 · iPhone 15 Pro 393×852pt</span>
+  </div>
+  <div class="themebar" role="group" aria-label="主题切换">
+    <span class="themebar-label">主题</span>
+    <button class="theme-btn" data-set-theme="moonlit"  aria-pressed="true"><span class="swatch" data-theme="moonlit"><i></i></span>Moonlit 月光墨</button>
+    <button class="theme-btn" data-set-theme="dusk"     aria-pressed="false"><span class="swatch" data-theme="dusk"><i></i></span>Dusk 暖暮</button>
+    <button class="theme-btn" data-set-theme="lavender" aria-pressed="false"><span class="swatch" data-theme="lavender"><i></i></span>Lavender 薰衣草</button>
+    <button class="theme-btn" data-set-theme="paper"    aria-pressed="false"><span class="swatch" data-theme="paper"><i></i></span>Paper 纸月</button>
+  </div>
+  <p class="toolbar-note">切换后 15 屏同时改变。屏内的滑块、分段控件、勾选项与原因标签均可点击试用。所有颜色取自 <code>design/tokens.css</code>。</p>
+</header>
+
+<main class="board">
+
+<!-- ═══════════════════ 01 Welcome ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:41</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <div class="spacer"></div>
+      <svg class="art" viewBox="0 0 330 200" aria-hidden="true">
+        <circle class="star" cx="42" cy="34" r="1.6" opacity=".8"/><circle class="star" cx="86" cy="18" r="1.1" opacity=".55"/>
+        <circle class="star" cx="128" cy="46" r="1.4" opacity=".65"/><circle class="star" cx="272" cy="28" r="1.3" opacity=".6"/>
+        <circle class="star" cx="300" cy="62" r="1" opacity=".45"/><circle class="star" cx="60" cy="74" r="1" opacity=".4"/>
+        <circle class="sky" cx="215" cy="62" r="52" opacity=".55"/>
+        <path class="moon" d="M239 40a30 30 0 1 1-25.6 45.5A24 24 0 0 0 239 40Z"/>
+        <circle class="hill2" cx="66" cy="284" r="142" opacity=".9"/>
+        <circle class="hill" cx="256" cy="266" r="120"/>
+      </svg>
+      <div class="spacer"></div>
+      <div class="stack stack-3">
+        <p class="eyebrow">Somnia REST</p>
+        <h1 class="h1">Tomorrow starts<br>with tonight.</h1>
+      </div>
+      <div class="stack stack-3" style="margin-top:var(--sp-2)">
+        <div class="row"><svg class="ic sm accent"><use href="#i-clock"/></svg><span class="lede">A deadline based on tomorrow</span></div>
+        <div class="row"><svg class="ic sm accent"><use href="#i-wave"/></svg><span class="lede">A pause before you keep scrolling</span></div>
+        <div class="row"><svg class="ic sm accent"><use href="#i-chart"/></svg><span class="lede">Progress you can look back on</span></div>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary">Get started</button>
+      <p class="cap-t" style="text-align:center">Saved on this device. No account needed.</p>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">01</span><span class="en">Welcome</span><span class="zh">落地页 · 产品主张三句话</span></div>
+</section>
+
+<!-- ═══════════════════ 02 Onboarding 1/3 ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:41</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <div class="row between">
+        <p class="eyebrow">Step 1 of 3</p>
+        <button class="btn btn-ghost sm" style="padding:0 var(--sp-2)">Skip</button>
+      </div>
+      <div class="stack stack-2">
+        <h2 class="h2">Your Routine</h2>
+        <p class="lede">Set this once. Everything tonight is counted backwards from it.</p>
+      </div>
+
+      <div class="card stack stack-4" style="padding:var(--sp-4) var(--sp-4) var(--sp-3)">
+        <div class="slider-row" data-slider data-unit="hm">
+          <div class="slider-head"><span><b>Sleep time</b> <span class="scale-in">4–12h</span></span><span class="val">7h 30m</span></div>
+          <input type="range" min="240" max="720" step="15" value="450" aria-label="Sleep time">
+        </div>
+        <div class="slider-row" data-slider data-unit="m">
+          <div class="slider-head"><span><b>Wind-down time</b> <span class="scale-in">0–2h</span></span><span class="val">20 min</span></div>
+          <input type="range" min="0" max="120" step="5" value="20" aria-label="Wind-down time">
+        </div>
+        <div class="slider-row" data-slider data-unit="m">
+          <div class="slider-head"><span><b>Getting ready</b> <span class="scale-in">0–3h</span></span><span class="val">25 min</span></div>
+          <input type="range" min="0" max="180" step="5" value="25" aria-label="Getting ready">
+        </div>
+        <div class="slider-row" data-slider data-unit="m">
+          <div class="slider-head"><span><b>Travel time</b> <span class="scale-in">0–3h</span></span><span class="val">25 min</span></div>
+          <input type="range" min="0" max="180" step="5" value="25" aria-label="Travel time">
+        </div>
+      </div>
+
+      <div class="card quiet row" style="gap:var(--sp-3)">
+        <svg class="ic sm accent"><use href="#i-info"/></svg>
+        <p class="cap-t">With these, a <span class="strong">8:30 AM</span> start puts tonight's deadline at <span class="strong accent">11:50 PM</span>. You can change any of it later.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot"><button class="btn btn-primary">Continue<svg class="ic sm"><use href="#i-chev"/></svg></button></div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">02</span><span class="en">Onboarding 1/3 · Your Routine</span><span class="zh">四个作息滑块（可拖动）</span></div>
+</section>
+
+<!-- ═══════════════════ 03 Onboarding 2/3 ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:41</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <p class="eyebrow">Step 2 of 3</p>
+      <div class="stack stack-2">
+        <h2 class="h2">Your Apps</h2>
+        <p class="lede">Pick what steps aside during REST Mode.</p>
+      </div>
+
+      <!-- 新增：iOS 屏幕使用时间 / Family Controls 授权引导 -->
+      <div class="card raised stack stack-3" style="padding:var(--sp-3) var(--sp-4)">
+        <div class="row">
+          <span class="ic-box on" style="width:34px;height:34px"><svg class="ic sm"><use href="#i-shield"/></svg></span>
+          <b class="grow" style="font-size:var(--fs-body)">Allow Screen Time access</b>
+          <span class="cap-t">Once</span>
+        </div>
+        <p class="cap-t">Apple's Screen Time (Family Controls) is what actually pauses the apps you pick. Apple's own picker opens next — we get a private token, never your app list.</p>
+        <div class="row" style="gap:var(--sp-2)">
+          <button class="btn btn-primary sm" style="flex:1"><svg class="ic sm"><use href="#i-check"/></svg>Choose apps</button>
+          <button class="btn btn-ghost sm">Why?</button>
+        </div>
+      </div>
+
+      <div class="stack stack-2">
+        <p class="label" style="font-size:var(--fs-caption)">Stepping aside during REST Mode · 3 apps, 1 category</p>
+        <div class="syslist">
+          <div class="sysrow"><svg class="ic sm"><use href="#i-camera"/></svg><span class="grow">Instagram</span><span class="sys-tag">App</span></div>
+          <div class="sysrow"><svg class="ic sm"><use href="#i-music"/></svg><span class="grow">TikTok</span><span class="sys-tag">App</span></div>
+          <div class="sysrow"><svg class="ic sm"><use href="#i-play"/></svg><span class="grow">YouTube</span><span class="sys-tag">App</span></div>
+          <div class="sysrow"><svg class="ic sm"><use href="#i-forum"/></svg><span class="grow">Social</span><span class="sys-tag">Category</span></div>
+        </div>
+        <p class="cap-t">These rows are drawn by iOS from your picker selection. Somnia only holds an opaque token, so the names never reach our code, our storage or our analytics.</p>
+      </div>
+
+      <div class="card stack stack-2">
+        <div class="row" style="gap:var(--sp-2)"><svg class="ic sm accent"><use href="#i-lock"/></svg><b style="font-size:var(--fs-label)">Essentials are never restricted</b></div>
+        <div class="row" style="gap:var(--sp-4);color:var(--text-secondary)">
+          <svg class="ic sm"><use href="#i-phone"/></svg>
+          <svg class="ic sm"><use href="#i-alarm"/></svg>
+          <svg class="ic sm"><use href="#i-msg"/></svg>
+          <svg class="ic sm"><use href="#i-map"/></svg>
+          <svg class="ic sm"><use href="#i-transit"/></svg>
+          <svg class="ic sm"><use href="#i-id"/></svg>
+        </div>
+        <p class="cap-t">Phone, alarms, messages, maps, transit and your university login stay open all night.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot"><button class="btn btn-primary">Continue<svg class="ic sm"><use href="#i-chev"/></svg></button></div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">03</span><span class="en">Onboarding 2/3 · Your Apps</span><span class="zh">系统选择器返回结果（不可枚举 App 列表）+ 授权引导 + Essentials 豁免</span></div>
+</section>
+
+<!-- ═══════════════════ 04 Onboarding 3/3 ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:41</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <p class="eyebrow">Step 3 of 3</p>
+      <div class="stack stack-2">
+        <h2 class="h2">Your Feedback</h2>
+        <p class="lede">How should Somnia talk to you when it looks back on a week?</p>
+      </div>
+
+      <div class="stack stack-3" data-choice-group>
+        <button class="opt" aria-pressed="true" style="flex-direction:column;gap:var(--sp-2);padding:var(--sp-4)">
+          <span class="row" style="width:100%">
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+            <b class="grow" style="font-size:var(--fs-body)">Supportive</b>
+            <span class="cap-t">Default</span>
+          </span>
+          <span class="cap-t" style="padding-left:34px;text-align:left">“You reached morning five nights this week. Thursday was a long one — that's a good week, not a perfect one.”</span>
+        </button>
+        <button class="opt" aria-pressed="false" style="flex-direction:column;gap:var(--sp-2);padding:var(--sp-4)">
+          <span class="row" style="width:100%">
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+            <b class="grow" style="font-size:var(--fs-body)">Direct</b>
+          </span>
+          <span class="cap-t" style="padding-left:34px;text-align:left">“Four of six planned nights finished without an override. 34 access minutes. Thursday is the one to plan around.”</span>
+        </button>
+        <button class="opt" aria-pressed="false" style="flex-direction:column;gap:var(--sp-2);padding:var(--sp-4)">
+          <span class="row" style="width:100%">
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+            <b class="grow" style="font-size:var(--fs-body)">Analytical</b>
+          </span>
+          <span class="cap-t" style="padding-left:34px;text-align:left">“Access requests cluster on Tuesday and Thursday, both after 11:30 PM deadlines. Median request length: 12 min.”</span>
+        </button>
+      </div>
+
+      <div class="card quiet row">
+        <svg class="ic sm accent"><use href="#i-info"/></svg>
+        <p class="cap-t">Tone only changes wording. It never changes what's restricted, and it's never used to judge you.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary">Finish setup</button>
+      <p class="cap-t" style="text-align:center">You can switch tone any time in Settings.</p>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">04</span><span class="en">Onboarding 3/3 · Your Feedback</span><span class="zh">三种反馈语气（可点击切换）</span></div>
+</section>
+
+<!-- ═══════════════════ 05 Plan tonight ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:36</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <div class="row between">
+        <div class="stack stack-1">
+          <p class="eyebrow">Wednesday, March 12</p>
+          <h2 class="h2">Plan tonight</h2>
+        </div>
+        <span class="ic-box"><svg class="ic"><use href="#i-gear"/></svg></span>
+      </div>
+      <p class="lede">When does tomorrow start?</p>
+
+      <div class="seg" role="tablist" data-choice-group data-attr="aria-selected">
+        <button role="tab" aria-selected="true"><svg class="ic sm"><use href="#i-clock"/></svg>Quick Set</button>
+        <button role="tab" aria-selected="false"><svg class="ic sm"><use href="#i-calendar"/></svg>Calendar</button>
+      </div>
+
+      <div class="card stack stack-3" style="padding:var(--sp-5) var(--sp-4)">
+        <p class="label" style="text-align:center">First commitment tomorrow</p>
+        <div class="timeset">
+          <button class="step" aria-label="Earlier by 5 minutes"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <button class="timeval" aria-haspopup="dialog" aria-label="8:30 AM, tap to open the time picker">
+            <span class="num-lg">8:30 <span class="ampm">AM</span></span>
+            <svg class="ic sm"><use href="#i-chev-d"/></svg>
+          </button>
+          <button class="step" aria-label="Later by 5 minutes"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+        <p class="cap-t" style="text-align:center">Tap the time for the full picker · buttons nudge 5 min</p>
+        <hr class="hr">
+        <div class="chips" style="justify-content:center" data-choice-group>
+          <button class="chip pick" aria-pressed="true"><svg class="ic sm"><use href="#i-bed"/></svg>8:30 <span class="why">· your usual Thursday</span></button>
+          <button class="chip pick" aria-pressed="false"><svg class="ic sm"><use href="#i-calendar"/></svg>9:15 <span class="why">· CS3200 lecture</span></button>
+        </div>
+      </div>
+
+      <button class="opt" aria-pressed="true" data-toggle>
+        <span class="tick sq"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span class="grow" style="font-size:var(--fs-label)">Remember this time for Thursdays</span>
+      </button>
+
+      <div class="card quiet stack stack-2">
+        <div class="row between">
+          <span class="label">Suggested REST deadline</span>
+          <svg class="ic sm accent"><use href="#i-moon"/></svg>
+        </div>
+        <div class="row between" style="align-items:baseline">
+          <span class="num-lg accent">11:50 <span style="font-size:var(--fs-title)">PM</span></span>
+          <span class="cap-t">in 2h 14m</span>
+        </div>
+        <p class="cap-t">7h 30m sleep · 20m wind-down · 25m getting ready · 25m travel</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary">Review my plan<svg class="ic sm"><use href="#i-chev"/></svg></button>
+      <p class="cap-t" style="text-align:center">Calendar is optional. Quick Set always works.</p>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">05</span><span class="en">Plan tonight</span><span class="zh">点时间开系统滚轮 · ± 微调 5 分钟 · 带来源的快捷时间</span></div>
+</section>
+
+<!-- ═══════════════════ 06 Review plan ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:36</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="row" style="gap:var(--sp-3)">
+        <span class="ic-box" style="width:36px;height:36px;cursor:pointer"><svg class="ic sm"><use href="#i-back"/></svg></span>
+        <h3 class="h3 grow">Review plan</h3>
+      </div>
+      <p class="lede" style="font-size:var(--fs-label)">Every step traces back to a setting you chose.</p>
+
+      <div class="card tl" style="padding:var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-3)">
+        <div class="tl-item">
+          <span class="tl-time">11:50 PM</span>
+          <span class="tl-rail"><span class="tl-node key"></span></span>
+          <span class="tl-body"><b>REST deadline</b><span>The four apps you picked step aside</span></span>
+        </div>
+        <div class="tl-item">
+          <span class="tl-time">11:50 PM</span>
+          <span class="tl-rail"><span class="tl-node"></span></span>
+          <span class="tl-body"><b>Wind-down begins</b><span>Wind-down time · 20 min</span></span>
+        </div>
+        <div class="tl-item">
+          <span class="tl-time">12:10 AM</span>
+          <span class="tl-rail"><span class="tl-node key"></span></span>
+          <span class="tl-body"><b>Intended bedtime</b><span>Sleep time · 7h 30m</span></span>
+        </div>
+        <div class="tl-item">
+          <span class="tl-time">7:40 AM</span>
+          <span class="tl-rail"><span class="tl-node key"></span></span>
+          <span class="tl-body"><b>Wake up</b><span>Getting ready · 25 min</span></span>
+        </div>
+        <div class="tl-item">
+          <span class="tl-time">8:05 AM</span>
+          <span class="tl-rail"><span class="tl-node"></span></span>
+          <span class="tl-body"><b>Leave</b><span>Travel time · 25 min</span></span>
+        </div>
+        <div class="tl-item">
+          <span class="tl-time">8:30 AM</span>
+          <span class="tl-rail"><span class="tl-node key"></span></span>
+          <span class="tl-body"><b>First commitment</b><span>Set by you · Quick Set</span></span>
+        </div>
+      </div>
+
+      <button class="card row between" style="width:100%;border:0;font:inherit;color:var(--text);cursor:pointer;text-align:left">
+        <span class="row" style="gap:var(--sp-3)"><svg class="ic sm accent"><use href="#i-info"/></svg><span style="font-size:var(--fs-label)">How was this calculated?</span></span>
+        <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-chev"/></svg>
+      </button>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary">Confirm plan</button>
+      <button class="btn btn-ghost">Adjust my routine instead</button>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">06</span><span class="en">Review plan</span><span class="zh">反向倒推时间线 · 每步标注来源参数</span></div>
+</section>
+
+<!-- ═══════════════════ 07 Tonight, planned ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:36</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <div class="row between">
+        <p class="eyebrow">Wednesday, March 12</p>
+        <span class="row" style="gap:6px"><svg class="ic sm accent"><use href="#i-check"/></svg><span class="cap-t">Plan saved</span></span>
+      </div>
+      <h2 class="h2">Tonight, planned</h2>
+
+      <div class="card quiet stack stack-3" style="padding:var(--sp-5) var(--sp-4)">
+        <svg class="art" viewBox="0 0 300 68" style="height:46px" aria-hidden="true">
+          <circle class="star" cx="24" cy="16" r="1.3" opacity=".6"/><circle class="star" cx="62" cy="34" r="1" opacity=".45"/>
+          <circle class="star" cx="238" cy="14" r="1.2" opacity=".55"/><circle class="star" cx="276" cy="40" r="1" opacity=".4"/>
+          <path class="moon" d="M158 8a26 26 0 1 0 22 39.5A21 21 0 0 1 158 8Z"/>
+          <path class="line" d="M0 60h300"/>
+        </svg>
+        <div class="stack stack-1" style="align-items:center">
+          <span class="label">REST Mode begins at</span>
+          <span class="num-lg accent">11:50 <span style="font-size:var(--fs-title)">PM</span></span>
+          <span class="cap-t">in 2 hours 14 minutes</span>
+        </div>
+      </div>
+
+      <div class="row" style="gap:var(--sp-2)">
+        <div class="card grow stack stack-1" style="padding:var(--sp-3)">
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-bed"/></svg>
+          <b class="tnum" style="font-size:var(--fs-label)">12:10 AM</b><span class="cap-t">Bedtime</span>
+        </div>
+        <div class="card grow stack stack-1" style="padding:var(--sp-3)">
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-sunrise"/></svg>
+          <b class="tnum" style="font-size:var(--fs-label)">7:40 AM</b><span class="cap-t">Wake up</span>
+        </div>
+        <div class="card grow stack stack-1" style="padding:var(--sp-3)">
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-flag"/></svg>
+          <b class="tnum" style="font-size:var(--fs-label)">8:30 AM</b><span class="cap-t">First thing</span>
+        </div>
+      </div>
+
+      <div class="card stack stack-3">
+        <div class="row between">
+          <span class="label">Stepping aside tonight</span>
+          <span class="cap-t">4 apps</span>
+        </div>
+        <div class="chips">
+          <span class="chip"><svg class="ic sm"><use href="#i-camera"/></svg>Instagram</span>
+          <span class="chip"><svg class="ic sm"><use href="#i-music"/></svg>TikTok</span>
+          <span class="chip"><svg class="ic sm"><use href="#i-play"/></svg>YouTube</span>
+          <span class="chip"><svg class="ic sm"><use href="#i-forum"/></svg>Reddit</span>
+        </div>
+        <div class="row" style="gap:var(--sp-2)"><svg class="ic sm accent"><use href="#i-bell"/></svg><span class="cap-t">We'll nudge you at 11:45 PM. Nothing locks before then.</span></div>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="stack stack-2">
+        <button class="btn btn-primary">Begin REST Mode now</button>
+        <button class="btn btn-ghost">Adjust plan</button>
+      </div>
+    </div>
+
+    <nav class="tabbar">
+      <a href="#" class="on"><svg class="ic sm"><use href="#i-moon"/></svg>Today</a>
+      <a href="#"><svg class="ic sm"><use href="#i-chart"/></svg>Progress</a>
+      <a href="#"><svg class="ic sm"><use href="#i-gear"/></svg>Settings</a>
+    </nav>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">07</span><span class="en">Tonight, planned</span><span class="zh">计划确认后的 Home 态</span></div>
+</section>
+
+<!-- ═══════════════════ 08 REST Mode active ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr quietscreen">
+    <div class="statusbar"><span class="tnum">12:02</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <div class="row" style="gap:var(--sp-2)">
+        <span class="pulse-dot"></span>
+        <p class="eyebrow">REST Mode · active</p>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="stack stack-3" style="align-items:center;text-align:center">
+        <svg class="art" viewBox="0 0 200 92" style="width:200px" aria-hidden="true">
+          <circle class="sky" cx="100" cy="48" r="44" opacity=".45"/>
+          <path class="moon" d="M116 22a26 26 0 1 0 22 39.5A21 21 0 0 1 116 22Z"/>
+          <circle class="star" cx="44" cy="24" r="1.3" opacity=".55"/><circle class="star" cx="164" cy="72" r="1.1" opacity=".4"/>
+        </svg>
+        <span class="label">Until your wake-up time, 7:40 AM</span>
+        <span class="num-lg" style="font-size:52px">7h 38m</span>
+        <span class="cap-t">Started 11:50 PM · Bedtime 12:10 AM</span>
+      </div>
+      <div class="spacer"></div>
+
+      <div class="card stack stack-2">
+        <span class="label">Set aside right now</span>
+        <div class="stack" style="gap:var(--sp-1)">
+          <div class="row"><svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-camera"/></svg><span class="grow" style="font-size:var(--fs-label)">Instagram</span><span class="cap-t">Paused</span></div>
+          <div class="row"><svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-music"/></svg><span class="grow" style="font-size:var(--fs-label)">TikTok</span><span class="cap-t">Paused</span></div>
+          <div class="row"><svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-play"/></svg><span class="grow" style="font-size:var(--fs-label)">YouTube</span><span class="cap-t">Paused</span></div>
+          <div class="row"><svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-forum"/></svg><span class="grow" style="font-size:var(--fs-label)">Reddit</span><span class="cap-t">Paused</span></div>
+        </div>
+      </div>
+
+      <div class="row" style="gap:var(--sp-3);padding:0 var(--sp-1)">
+        <svg class="ic sm accent"><use href="#i-lock"/></svg>
+        <p class="cap-t">Phone, alarms, messages, maps, transit and your university login stay open — they never require a countdown.</p>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="row" style="gap:var(--sp-2)">
+        <button class="btn btn-outline" style="flex:1">End session</button>
+        <button class="btn btn-ghost" style="flex:1">View progress</button>
+      </div>
+    </div>
+
+    <nav class="tabbar">
+      <a href="#" class="on"><svg class="ic sm"><use href="#i-moon"/></svg>Today</a>
+      <a href="#"><svg class="ic sm"><use href="#i-chart"/></svg>Progress</a>
+      <a href="#"><svg class="ic sm"><use href="#i-gear"/></svg>Settings</a>
+    </nav>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">08</span><span class="en">REST Mode active</span><span class="zh">进行中 · 倒计时 + 受限 App 列表</span></div>
+</section>
+
+<!-- ═══════════════════ 09 Shield ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr quietscreen">
+    <div class="statusbar"><span class="tnum">12:14</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <div class="spacer"></div>
+      <div class="stack stack-4" style="align-items:center;text-align:center">
+        <span class="chip"><svg class="ic sm"><use href="#i-camera"/></svg>Instagram</span>
+        <svg class="art" viewBox="0 0 220 130" style="width:220px" aria-hidden="true">
+          <circle class="sky" cx="110" cy="66" r="60" opacity=".4"/>
+          <circle class="sky" cx="110" cy="66" r="42" opacity=".5"/>
+          <path class="moon" d="M126 38a26 26 0 1 0 22 39.6A21 21 0 0 1 126 38Z"/>
+          <circle class="star" cx="42" cy="30" r="1.4" opacity=".5"/><circle class="star" cx="184" cy="46" r="1.1" opacity=".4"/>
+          <circle class="star" cx="66" cy="106" r="1.1" opacity=".35"/><circle class="star" cx="172" cy="100" r="1.3" opacity=".45"/>
+        </svg>
+        <h2 class="h2" style="max-width:280px">This can wait<br>until morning.</h2>
+        <p class="lede" style="max-width:290px;font-size:var(--fs-body)">You're aiming to be asleep by <span class="strong">12:10 AM</span>, up at <span class="strong">7:40 AM</span>. There's still time for that.</p>
+      </div>
+      <div class="spacer"></div>
+
+      <div class="row" style="gap:var(--sp-3);justify-content:center">
+        <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-lock"/></svg>
+        <p class="cap-t" style="text-align:left;max-width:270px">Phone, messages and alarms are still open, as always.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot" style="padding-bottom:var(--sp-2)">
+      <button class="btn btn-soft accent">Close app</button>
+      <button class="btn btn-ghost">I need this right now</button>
+      <p class="cap-t" style="text-align:center">You set this rule at 9:36 PM tonight.</p>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">09</span><span class="en">Shield</span><span class="zh">全新设计 · REST Mode 拦截屏（两个出口）</span></div>
+</section>
+
+<!-- ═══════════════════ 10 Access Request · reason ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr quietscreen">
+    <div class="statusbar"><span class="tnum">12:14</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <div class="row" style="gap:var(--sp-3)">
+        <span class="ic-box" style="width:36px;height:36px;cursor:pointer"><svg class="ic sm"><use href="#i-back"/></svg></span>
+        <span class="grow"></span>
+        <span class="chip"><svg class="ic sm"><use href="#i-camera"/></svg>Instagram</span>
+      </div>
+
+      <div class="stack stack-2">
+        <h2 class="h2">What's going on?</h2>
+        <p class="lede">No wrong answer. This is only for your own history.</p>
+      </div>
+
+      <div class="stack stack-2" data-choice-group>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          <span class="grow">Waiting on something important</span>
+        </button>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          <span class="grow">Something came up</span>
+        </button>
+        <button class="opt" aria-checked="true" style="flex-direction:column;gap:var(--sp-1)">
+          <span class="row" style="width:100%">
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+            <span class="grow">I just want to scroll</span>
+          </span>
+          <span class="cap-t" style="padding-left:34px;text-align:left">Fair enough. It gets logged the same as any other reason.</span>
+        </button>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-pen"/></svg></span>
+          <span class="grow">Something else — add a note</span>
+        </button>
+      </div>
+
+      <div class="stack stack-2">
+        <span class="label">Open it for</span>
+        <div class="seg on-accent" data-choice-group data-attr="aria-selected">
+          <button aria-selected="false">5 min</button>
+          <button aria-selected="true">10 min</button>
+          <button aria-selected="false">15 min</button>
+        </div>
+      </div>
+
+      <div class="card row">
+        <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-timer"/></svg>
+        <p class="cap-t">Instagram re-locks on its own at <span class="strong">12:25 AM</span>, and these 10 minutes join tonight's access minutes.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot" style="padding-bottom:var(--sp-2)">
+      <button class="btn btn-primary">Continue</button>
+      <button class="btn btn-ghost">Never mind — close the app</button>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">10</span><span class="en">Access Request · Reason</span><span class="zh">全新设计 · 原因标签 + 时长（诚实选项零羞辱）</span></div>
+</section>
+
+<!-- ═══════════════════ 11 Access Request · buffer ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr quietscreen">
+    <div class="statusbar"><span class="tnum">12:15</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <div class="spacer"></div>
+      <div class="breath">
+        <span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="core"></span>
+        <svg class="prog" viewBox="0 0 236 236" aria-hidden="true">
+          <circle class="track" cx="118" cy="118" r="115.8"/>
+          <circle class="run" cx="118" cy="118" r="115.8"/>
+        </svg>
+        <span class="count">
+          <span class="num-lg" data-countdown="15" style="font-size:56px">15</span>
+          <span class="label" style="display:block;margin-top:var(--sp-1)">seconds</span>
+        </span>
+      </div>
+
+      <div class="stack stack-3" style="align-items:center;text-align:center;margin-top:var(--sp-6)">
+        <h2 class="h2">Take a breath.</h2>
+        <p class="lede" style="max-width:290px">Instagram will open on its own when this finishes. Nothing to tap, nothing to earn.</p>
+      </div>
+      <div class="spacer"></div>
+
+      <div class="card row">
+        <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-timer"/></svg>
+        <p class="cap-t">Then 10 minutes, re-locking at 12:25 AM. Reason saved: <span class="strong">I just want to scroll</span>.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot" style="padding-bottom:var(--sp-2)">
+      <button class="btn btn-ghost">Actually, I'm good — close this</button>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">11</span><span class="en">Access Request · Buffer</span><span class="zh">全新设计 · 15 秒呼吸式缓冲（动画运行中）</span></div>
+</section>
+
+<!-- ═══════════════════ 12 Progress ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">8:12</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="18" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-2)">
+      <div class="row between">
+        <h2 class="h2">Progress</h2>
+        <span class="ic-box"><svg class="ic"><use href="#i-gear"/></svg></span>
+      </div>
+
+      <div class="seg" role="tablist" data-choice-group data-attr="aria-selected">
+        <button role="tab" aria-selected="true">This week</button>
+        <button role="tab" aria-selected="false">Last 4 weeks</button>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span class="m-v">5<span style="font-size:var(--fs-body);color:var(--text-secondary)">/6</span></span><span class="m-k">Reached morning</span></div>
+        <div class="metric"><span class="m-v">67<span style="font-size:var(--fs-body);color:var(--text-secondary)">%</span></span><span class="m-k">No-override finish rate</span></div>
+        <div class="metric"><span class="m-v">34<span style="font-size:var(--fs-body);color:var(--text-secondary)">m</span></span><span class="m-k">Access minutes</span></div>
+      </div>
+
+      <div class="card stack stack-2">
+        <div class="row between">
+          <span class="label">Nights this week</span>
+          <span class="cap-t">Mar 9 – Mar 15</span>
+        </div>
+        <div class="chart">
+          <span class="bar-col"><span class="bar" style="height:88%"></span><span class="bar-lab">M</span></span>
+          <span class="bar-col"><span class="bar over" style="height:80%"></span><span class="bar-lab">T</span></span>
+          <span class="bar-col"><span class="bar" style="height:90%"></span><span class="bar-lab">W</span></span>
+          <span class="bar-col"><span class="bar over" style="height:56%"></span><span class="bar-lab">T</span></span>
+          <span class="bar-col"><span class="bar" style="height:76%"></span><span class="bar-lab">F</span></span>
+          <span class="bar-col"><span class="bar none"></span><span class="bar-lab">S</span></span>
+          <span class="bar-col"><span class="bar" style="height:84%"></span><span class="bar-lab">S</span></span>
+        </div>
+        <div class="legend">
+          <span><i class="k1"></i>No override</span>
+          <span><i class="k2"></i>Used access</span>
+          <span><i class="k3"></i>No plan</span>
+        </div>
+      </div>
+
+      <div class="card quiet stack stack-2">
+        <div class="row" style="gap:var(--sp-2)"><svg class="ic sm accent"><use href="#i-sparkle"/></svg><span class="label">Supportive</span></div>
+        <p style="font-size:var(--fs-label);line-height:1.5">Five of six planned nights reached morning. Thursday ran long — one night doesn't undo the other five.</p>
+      </div>
+
+      <div class="card stack stack-1" style="padding:var(--sp-2) var(--sp-4)">
+        <div class="hist">
+          <span class="ic-box on" style="width:32px;height:32px"><svg class="ic sm"><use href="#i-check"/></svg></span>
+          <span class="grow stack stack-1"><b style="font-size:var(--fs-label)">Wed, Mar 12</b><span class="cap-t tnum">11:50 PM → 7:40 AM · no requests</span></span>
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-chev"/></svg>
+        </div>
+        <div class="hist">
+          <span class="ic-box" style="width:32px;height:32px"><svg class="ic sm"><use href="#i-timer"/></svg></span>
+          <span class="grow stack stack-1"><b style="font-size:var(--fs-label)">Tue, Mar 11</b><span class="cap-t tnum">11:35 PM → 7:15 AM · 1 request · 10m</span></span>
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-chev"/></svg>
+        </div>
+        <div class="hist">
+          <span class="ic-box on" style="width:32px;height:32px"><svg class="ic sm"><use href="#i-check"/></svg></span>
+          <span class="grow stack stack-1"><b style="font-size:var(--fs-label)">Mon, Mar 10</b><span class="cap-t tnum">11:50 PM → 7:40 AM · no requests</span></span>
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-chev"/></svg>
+        </div>
+      </div>
+
+      <p class="cap-t" style="text-align:center">These numbers don't measure sleep duration or quality.</p>
+      <div class="spacer"></div>
+    </div>
+
+    <nav class="tabbar">
+      <a href="#"><svg class="ic sm"><use href="#i-moon"/></svg>Today</a>
+      <a href="#" class="on"><svg class="ic sm"><use href="#i-chart"/></svg>Progress</a>
+      <a href="#"><svg class="ic sm"><use href="#i-gear"/></svg>Settings</a>
+    </nav>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">12</span><span class="en">Progress</span><span class="zh">三个核心指标 + 每日柱状图 + 语气化文案 + Session 历史</span></div>
+</section>
+
+<!-- ═══════════════════ 13 Planning calendar (sheet) ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:37</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="sheet-peek" aria-hidden="true"></div>
+    <div class="sheet" role="dialog" aria-label="Planning calendar">
+      <span class="grabber" aria-hidden="true"></span>
+      <div class="sheet-nav">
+        <button class="btn btn-ghost sm">Cancel</button>
+        <b>Planning calendar</b>
+        <span></span>
+      </div>
+
+      <div class="body" style="gap:var(--sp-4)">
+        <div class="stack stack-2">
+          <h2 class="h2">Choose one calendar to plan from.</h2>
+          <p class="label">Somnia uses the start time of the first timed event in this calendar. Event titles and details are not saved.</p>
+        </div>
+
+        <!-- 顺序同 AppStore.eventCalendars：先按账户、再按日历名；Birthdays 不列出 -->
+        <div class="callist" role="radiogroup" aria-label="Calendars" data-choice-group>
+          <button class="calrow" role="radio" aria-checked="false">
+            <span class="caldot" style="background:var(--warn)"></span>
+            <span class="grow"><span>Climbing club</span><span class="cap-t">Gmail</span></span>
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="calrow" role="radio" aria-checked="true">
+            <span class="caldot" style="background:var(--accent)"></span>
+            <span class="grow"><span>Classes</span><span class="cap-t">Northeastern</span></span>
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="calrow" role="radio" aria-checked="false">
+            <span class="caldot" style="background:var(--text-secondary)"></span>
+            <span class="grow"><span>US Holidays</span><span class="cap-t">Subscribed Calendars</span></span>
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="calrow" role="radio" aria-checked="false">
+            <span class="caldot" style="background:var(--success)"></span>
+            <span class="grow"><span>Home</span><span class="cap-t">iCloud</span></span>
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="calrow" role="radio" aria-checked="false">
+            <span class="caldot" style="background:var(--text)"></span>
+            <span class="grow"><span>Personal</span><span class="cap-t">iCloud</span></span>
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          </button>
+        </div>
+        <div class="spacer"></div>
+      </div>
+      <div class="homebar"><i></i></div>
+    </div>
+  </div></div>
+  <div class="cap"><span class="num">13</span><span class="en">Planning calendar</span><span class="zh">首次点「Use tomorrow's first calendar event」弹出 · 免费版单选一个日历 · 不列 Birthdays（可点击换选）</span></div>
+</section>
+
+<!-- ═══════════════════ 14 Plan tonight · from calendar ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:38</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <div class="row between">
+        <div class="stack stack-1">
+          <p class="eyebrow">Wednesday, March 12</p>
+          <h2 class="h2">Plan tonight</h2>
+        </div>
+        <span class="ic-box"><svg class="ic"><use href="#i-gear"/></svg></span>
+      </div>
+      <p class="lede">When does tomorrow start?</p>
+
+      <div class="seg" role="tablist" data-choice-group data-attr="aria-selected">
+        <button role="tab" aria-selected="false"><svg class="ic sm"><use href="#i-clock"/></svg>Quick Set</button>
+        <button role="tab" aria-selected="true"><svg class="ic sm"><use href="#i-calendar"/></svg>Calendar</button>
+      </div>
+
+      <div class="card stack stack-3" style="padding:var(--sp-4) var(--sp-4) var(--sp-3)">
+        <p class="label" style="text-align:center">First commitment tomorrow</p>
+        <div class="timeset">
+          <button class="step" aria-label="Earlier by 5 minutes"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <button class="timeval" aria-haspopup="dialog" aria-label="9:15 AM, tap to open the time picker">
+            <span class="num-lg">9:15 <span class="ampm">AM</span></span>
+            <svg class="ic sm"><use href="#i-chev-d"/></svg>
+          </button>
+          <button class="step" aria-label="Later by 5 minutes"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+        <hr class="hr">
+        <div class="stack" style="gap:0">
+          <button class="btn btn-soft sm" style="width:100%"><svg class="ic sm"><use href="#i-calendar"/></svg>Use tomorrow's first calendar event</button>
+          <button class="btn btn-ghost sm calsrc" aria-label="From Classes. Change calendar"><span class="caldot" style="background:var(--accent)"></span><span>From “Classes” · <span class="accent">Change calendar</span></span></button>
+        </div>
+      </div>
+
+      <p class="cap-t" style="padding:0 var(--sp-1)">iOS asks for full calendar access. Somnia uses only event start times from one calendar you choose and does not save event titles or details.</p>
+
+      <div class="card quiet stack stack-2">
+        <div class="row between">
+          <span class="label">Suggested REST deadline</span>
+          <svg class="ic sm accent"><use href="#i-moon"/></svg>
+        </div>
+        <div class="row between" style="align-items:baseline">
+          <span class="num-lg accent">12:35 <span style="font-size:var(--fs-title)">AM</span></span>
+          <span class="cap-t">in 2h 57m</span>
+        </div>
+        <p class="cap-t">7h 30m sleep · 20m wind-down · 25m getting ready · 25m travel</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary">Review my plan<svg class="ic sm"><use href="#i-chev"/></svg></button>
+      <p class="cap-t" style="text-align:center">Calendar is optional. Quick Set always works.</p>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">14</span><span class="en">Plan tonight · From calendar</span><span class="zh">选定日历后显示来源行 · 点「Change calendar」重开 13</span></div>
+</section>
+
+<!-- ═══════════════════ 15 Access Request · cross-night reminder ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr quietscreen">
+    <div class="statusbar"><span class="tnum">12:14</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <div class="row" style="gap:var(--sp-3)">
+        <span class="ic-box" style="width:36px;height:36px;cursor:pointer"><svg class="ic sm"><use href="#i-back"/></svg></span>
+        <span class="grow"></span>
+        <span class="chip"><svg class="ic sm"><use href="#i-camera"/></svg>Instagram</span>
+      </div>
+
+      <div class="stack stack-2">
+        <h2 class="h2">What's going on?</h2>
+        <p class="lede">No wrong answer. This is only for your own history.</p>
+      </div>
+
+      <div class="stack stack-2" data-choice-group>
+        <button class="opt" aria-checked="true" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          <span class="grow">Waiting on something important</span>
+        </button>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          <span class="grow">Something came up</span>
+        </button>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          <span class="grow">I just want to scroll</span>
+        </button>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-pen"/></svg></span>
+          <span class="grow">Something else — add a note</span>
+        </button>
+      </div>
+
+      <div class="stack stack-2">
+        <span class="label">Open it for</span>
+        <div class="seg on-accent" data-choice-group data-attr="aria-selected">
+          <button aria-selected="false">5 min</button>
+          <button aria-selected="true">10 min</button>
+          <button aria-selected="false">15 min</button>
+        </div>
+      </div>
+
+      <div class="card row">
+        <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-timer"/></svg>
+        <p class="cap-t">Instagram re-locks on its own at <span class="strong">12:25 AM</span>, and these 10 minutes join tonight's access minutes.</p>
+      </div>
+
+      <!-- 前 2+ 个已结束的夜晚都用过临时访问时出现：FeedbackTone.accessStreakMessage(nights: 3) -->
+      <div class="streak" role="note">
+        <p class="streak-msg" data-tone="supportive">You’ve reached for an app 3 nights in a row. That’s worth noticing, not a reason to be hard on yourself.</p>
+        <p class="streak-msg" data-tone="direct"><b>3 nights in a row</b> with temporary access. If the deadline keeps feeling early, adjust your routine instead.</p>
+        <p class="streak-msg" data-tone="analytical">Temporary access has been requested on 3 consecutive nights. Progress shows which weekdays it clusters on.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot" style="padding-bottom:var(--sp-2)">
+      <button class="btn btn-primary">Continue</button>
+      <button class="btn btn-ghost">Never mind — close the app</button>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">15</span><span class="en">Access Request · Third night</span><span class="zh">前 2 晚都用过临时访问 → 跨夜轻提醒，文案随反馈语气变化 · 解锁流程不变</span></div>
+  <div class="cap-tones" role="group" aria-label="预览语气" data-choice-group>
+    <span class="label">预览语气</span>
+    <button class="chip pick" data-tone-pick="supportive" aria-pressed="true">Supportive</button>
+    <button class="chip pick" data-tone-pick="direct" aria-pressed="false">Direct</button>
+    <button class="chip pick" data-tone-pick="analytical" aria-pressed="false">Analytical</button>
+  </div>
+</section>
+
+</main>
+
+<script src="prototype.js"></script>
+</body>
+</html>

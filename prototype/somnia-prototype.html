@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="moonlit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somnia REST · 高保真原型画板 (15 屏 / 4 主题)</title>
+<style>
+/* Somnia REST — 视觉风格 Design Tokens
+   四个风格方向，通过 <html data-theme="..."> 切换。
+   所有 text/bg 组合均已通过 WCAG AA 及以上验证。 */
+
+:root {
+  /* 间距：8pt 栅格 */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+
+  /* 字号阶梯：正文 ≥16pt，标签 ≥11pt */
+  --fs-caption: 12px; --fs-label: 13px; --fs-body: 16px;
+  --fs-title: 20px;   --fs-h2: 26px;    --fs-h1: 34px;  --fs-display: 44px;
+
+  /* 圆角 */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-full: 999px;
+
+  /* 触控目标：iOS 44pt 最小 */
+  --touch-min: 44px;
+
+  --font-sans: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-serif: "New York", "Iowan Old Style", Georgia, serif;
+}
+
+/* ─── A · Moonlit Ink 月光墨 ─────────────────────────────
+   延续现有 demo 的克制编辑感，加入夜空靛蓝。最静谧，最不打扰。 */
+[data-theme="moonlit"] {
+  --bg:            #0E1320;
+  --surface:       #19202F;
+  --surface-raised:#232B3D;
+  --border:        #2C3549;
+  --text:          #EEF1F8;   /* 16.40:1 AAA */
+  --text-secondary:#99A3BA;   /*  7.33:1 AAA */
+  --accent:        #8FA9DB;   /*  7.83:1 AAA */
+  --accent-quiet:  #2A3550;
+  --on-accent:     #0E1320;
+  --success:       #7FBFA8;
+  --warn:          #D9A46B;
+  --glow: radial-gradient(120% 80% at 50% 0%, #1E2942 0%, #0E1320 62%);
+  --font-display: var(--font-serif);
+}
+
+/* ─── B · Warm Dusk 暖暮 ─────────────────────────────────
+   陶土与琥珀。暖色本身就是低蓝光信号，与"该睡了"语义一致。最温馨。 */
+[data-theme="dusk"] {
+  --bg:            #1A1512;
+  --surface:       #262019;
+  --surface-raised:#332A21;
+  --border:        #3E332A;
+  --text:          #F5EDE3;   /* 15.61:1 AAA */
+  --text-secondary:#B0A091;   /*  7.14:1 AAA */
+  --accent:        #E5A063;   /*  8.22:1 AAA */
+  --accent-quiet:  #3A2A1D;
+  --on-accent:     #1A1512;
+  --success:       #A8B87F;
+  --warn:          #D98D6B;
+  --glow: radial-gradient(120% 80% at 50% 0%, #2E2018 0%, #1A1512 62%);
+  --font-display: var(--font-serif);
+}
+
+/* ─── C · Lavender Hush 薰衣草静 ─────────────────────────
+   雾感薰衣草。最柔软，情绪包容度最高，适合"没做到也没关系"的语气。 */
+[data-theme="lavender"] {
+  --bg:            #15131E;
+  --surface:       #211D2E;
+  --surface-raised:#2C2740;
+  --border:        #38314D;
+  --text:          #EFECF7;   /* 15.75:1 AAA */
+  --text-secondary:#A099B8;   /*  6.77:1 AA  */
+  --accent:        #B9A8E0;   /*  8.52:1 AAA */
+  --accent-quiet:  #2F2842;
+  --on-accent:     #15131E;
+  --success:       #93C4B4;
+  --warn:          #D9A9BC;
+  --glow: radial-gradient(120% 80% at 50% 0%, #272038 0%, #15131E 62%);
+  --font-display: var(--font-sans);
+}
+
+/* ─── D · Paper Moon 纸月 ────────────────────────────────
+   暖白纸 + 石墨字。唯一浅色方向，用于白天/傍晚做计划的场景。 */
+[data-theme="paper"] {
+  --bg:            #FAF7F1;
+  --surface:       #FFFFFF;
+  --surface-raised:#F3EEE4;
+  --border:        #E2DACB;
+  --text:          #2A2825;   /* 13.75:1 AAA */
+  --text-secondary:#6B665E;   /*  5.33:1 AA  */
+  --accent:        #8A5A2B;   /*  5.49:1 AA  */
+  --accent-quiet:  #F0E4D2;
+  --on-accent:     #FFFFFF;
+  --success:       #4F7A5E;
+  --warn:          #A85F3C;
+  --glow: radial-gradient(120% 80% at 50% 0%, #FFFCF6 0%, #FAF7F1 62%);
+  --font-display: var(--font-serif);
+}
+
+</style>
+<style>
+/* ══════════════════════════════════════════════════════════════
+   Somnia REST · 高保真原型画板
+   颜色一律来自 ../design/tokens.css 的 CSS 变量。
+   唯一例外：设备外壳（bezel）用中性灰，见 --shell-* 。
+   ══════════════════════════════════════════════════════════════ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --dev-w: 393px;
+  --dev-h: 852px;
+  --bezel: 11px;
+
+  /* ── 唯一允许的硬编码：设备外壳中性灰（不属于配色方案） ── */
+  --shell:      #2E3033;
+  --shell-edge: #17181A;
+  --shell-hi:   #4A4D52;
+}
+
+html { background: var(--bg); }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  background-image: var(--glow);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: var(--sp-8);
+}
+
+/* ─────────────────────────── 画板顶栏 ─────────────────────────── */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-5);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar-brand { display: flex; align-items: baseline; gap: var(--sp-3); margin-right: auto; }
+.toolbar-brand b {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.toolbar-brand span { font-size: var(--fs-label); color: var(--text-secondary); }
+
+.themebar { display: flex; align-items: center; gap: var(--sp-2); }
+.themebar-label { font-size: var(--fs-caption); color: var(--text-secondary); letter-spacing: .08em; text-transform: uppercase; margin-right: var(--sp-1); }
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--touch-min);
+  padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-label);
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+.theme-btn:hover { color: var(--text); border-color: var(--text-secondary); }
+.theme-btn[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* swatch 自带 data-theme，因此能显示"另一个主题"的真实颜色，无需硬编码 */
+.swatch {
+  width: 28px; height: 28px; border-radius: var(--r-full);
+  background-color: var(--bg);
+  background-image: var(--glow);
+  border: 1px solid var(--border);
+  display: inline-grid; place-items: center;
+  flex: none;
+}
+.swatch i { width: 10px; height: 10px; border-radius: var(--r-full); background: var(--accent); display: block; }
+
+.toolbar-note { font-size: var(--fs-caption); color: var(--text-secondary); width: 100%; }
+
+/* ─────────────────────────── 画板网格 ─────────────────────────── */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--dev-w));
+  gap: var(--sp-8) var(--sp-7);
+  justify-content: center;
+  padding: var(--sp-7) var(--sp-5);
+}
+
+.slot { width: var(--dev-w); }
+
+.cap { margin-top: var(--sp-4); display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; }
+.cap .num {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  color: var(--accent);
+  line-height: 1;
+}
+.cap .en { font-size: var(--fs-body); font-weight: 600; color: var(--text); }
+.cap .zh { font-size: var(--fs-label); color: var(--text-secondary); }
+
+/* ─────────────────────────── 设备外壳 ─────────────────────────── */
+
+.device {
+  width: calc(var(--dev-w) + var(--bezel) * 2);
+  height: calc(var(--dev-h) + var(--bezel) * 2);
+  padding: var(--bezel);
+  border-radius: 66px;
+  background: linear-gradient(160deg, var(--shell-hi), var(--shell) 22%, var(--shell-edge));
+  box-shadow: 0 24px 60px -24px var(--shell-edge);
+  margin-left: calc(var(--bezel) * -1);
+}
+
+.scr {
+  position: relative;
+  width: var(--dev-w);
+  height: var(--dev-h);
+  border-radius: 55px;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image: var(--glow);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+}
+
+/* ─────────────────────────── 状态栏 / Home 条 ─────────────────── */
+
+.statusbar {
+  height: 54px; flex: none;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 0 var(--sp-6) var(--sp-1);
+  font-size: 15px; font-weight: 600; letter-spacing: .01em;
+}
+.statusbar .sig { display: flex; align-items: center; gap: 6px; }
+.statusbar svg { display: block; }
+
+.homebar { height: 34px; flex: none; display: grid; place-items: center; }
+.homebar i { width: 140px; height: 5px; border-radius: var(--r-full); background: var(--text); opacity: .32; display: block; }
+
+/* ─────────────────────────── 屏内通用 ─────────────────────────── */
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--sp-2) var(--sp-5) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  overflow: hidden;
+}
+.body.pad-lg { padding-left: var(--sp-6); padding-right: var(--sp-6); }
+.foot { flex: none; padding: var(--sp-4) var(--sp-5) var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.spacer { flex: 1 1 auto; min-height: var(--sp-2); }
+
+.eyebrow {
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--text-secondary); font-weight: 600;
+}
+.h1 { font-family: var(--font-display); font-size: var(--fs-h1); line-height: 1.14; font-weight: 600; letter-spacing: -.01em; }
+.h2 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.2; font-weight: 600; }
+.h3 { font-size: var(--fs-title); font-weight: 600; line-height: 1.25; }
+.lede { font-size: var(--fs-body); color: var(--text-secondary); line-height: 1.5; }
+.label { font-size: var(--fs-label); color: var(--text-secondary); }
+.cap-t { font-size: var(--fs-caption); color: var(--text-secondary); line-height: 1.45; }
+.strong { color: var(--text); }
+.accent { color: var(--accent); }
+.num-lg { font-family: var(--font-display); font-size: var(--fs-display); line-height: 1; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
+}
+.card.raised { background: var(--surface-raised); }
+.card.quiet  { background: var(--accent-quiet); }
+
+.stack { display: flex; flex-direction: column; }
+.stack-1 { gap: var(--sp-1); } .stack-2 { gap: var(--sp-2); }
+.stack-3 { gap: var(--sp-3); } .stack-4 { gap: var(--sp-4); }
+.stack-5 { gap: var(--sp-5); }
+.row { display: flex; align-items: center; gap: var(--sp-3); }
+.row.between { justify-content: space-between; }
+.grow { flex: 1 1 auto; min-width: 0; }
+
+/* 图标 */
+.ic { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ic.sm { width: 18px; height: 18px; stroke-width: 1.6; }
+.ic.lg { width: 28px; height: 28px; stroke-width: 1.4; }
+.ic-box {
+  width: 40px; height: 40px; flex: none;
+  border-radius: var(--r-md);
+  display: grid; place-items: center;
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+}
+.ic-box.on { background: var(--accent-quiet); color: var(--accent); }
+
+/* 按钮 */
+.btn {
+  min-height: var(--touch-min);
+  border-radius: var(--r-full);
+  border: 1px solid transparent;
+  padding: var(--sp-3) var(--sp-5);
+  font: inherit; font-size: var(--fs-body); font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  cursor: pointer; width: 100%;
+  background: none; color: var(--text);
+  transition: filter .15s ease, background .15s ease;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-soft { background: var(--surface-raised); color: var(--text); }
+.btn-outline { border-color: var(--border); color: var(--text); }
+.btn-ghost { color: var(--text-secondary); font-weight: 600; }
+.btn-ghost:hover { color: var(--text); }
+.btn.sm { min-height: var(--touch-min); min-width: var(--touch-min); font-size: var(--fs-label); padding: var(--sp-2) var(--sp-4); width: auto; }
+.btn.accent { color: var(--accent); }
+
+/* 分段控件 */
+.seg {
+  display: flex; gap: var(--sp-1);
+  background: var(--surface);
+  border-radius: var(--r-full);
+  padding: 3px;
+}
+.seg button {
+  flex: 1 1 0; min-height: var(--touch-min);
+  border: 0; border-radius: var(--r-full);
+  background: none; color: var(--text-secondary);
+  font: inherit; font-size: var(--fs-label); font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.seg button[aria-selected="true"] { background: var(--surface-raised); color: var(--text); }
+.seg.on-accent button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px var(--sp-3);
+  border-radius: var(--r-full);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+  border: 0; font-family: inherit;
+}
+.chip.pick { min-height: var(--touch-min); cursor: pointer; padding: var(--sp-2) var(--sp-3); }
+.chip.pick[aria-pressed="true"] { background: var(--accent-quiet); color: var(--accent); font-weight: 600; }
+
+/* 列表行（可选） */
+.opt {
+  display: flex; align-items: flex-start; gap: var(--sp-3);
+  width: 100%; text-align: left;
+  min-height: var(--touch-min);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit; cursor: pointer;
+}
+.opt[aria-pressed="true"], .opt[aria-checked="true"] { background: var(--surface-raised); border-color: var(--accent); }
+.opt .tick {
+  width: 22px; height: 22px; flex: none; margin-top: 1px;
+  border-radius: var(--r-full);
+  border: 1.5px solid var(--border);
+  display: grid; place-items: center;
+  color: var(--on-accent);
+}
+.opt .tick svg { opacity: 0; width: 14px; height: 14px; stroke-width: 2.4; }
+.opt[aria-pressed="true"] .tick, .opt[aria-checked="true"] .tick { background: var(--accent); border-color: var(--accent); }
+.opt[aria-pressed="true"] .tick svg, .opt[aria-checked="true"] .tick svg { opacity: 1; }
+.opt .tick.sq { border-radius: 7px; }
+
+/* app 方块 */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.tile {
+  display: flex; align-items: center; gap: var(--sp-3);
+  min-height: 52px; padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md); border: 1px solid transparent;
+  background: var(--surface); color: var(--text-secondary);
+  font: inherit; font-size: var(--fs-label); font-weight: 600;
+  cursor: pointer; text-align: left;
+}
+.tile[aria-pressed="true"] { background: var(--surface-raised); border-color: var(--accent); color: var(--text); font-weight: 600; }
+.tile .dot { width: 8px; height: 8px; border-radius: var(--r-full); background: var(--border); margin-left: auto; flex: none; }
+.tile[aria-pressed="true"] .dot { background: var(--accent); }
+
+/* 滑块 */
+.slider-row { display: flex; flex-direction: column; gap: 2px; }
+.slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+.slider-head b { font-size: var(--fs-body); font-weight: 600; }
+.slider-head .val { font-family: var(--font-display); font-size: var(--fs-title); color: var(--accent); font-variant-numeric: tabular-nums; }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: var(--touch-min); background: transparent; cursor: pointer; margin: 0;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: var(--r-full);
+  background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--surface-raised) var(--fill, 50%));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 26px; height: 26px; border-radius: var(--r-full);
+  background: var(--accent); border: 4px solid var(--surface);
+  margin-top: -10px;
+}
+input[type="range"]::-moz-range-track { height: 6px; border-radius: var(--r-full); background: var(--surface-raised); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: var(--r-full); background: var(--accent); }
+input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: var(--r-full); background: var(--accent); border: 4px solid var(--surface); }
+.scale-in { font-size: 11px; color: var(--text-secondary); margin-left: 2px; }
+
+/* 时间线 */
+.tl { display: flex; flex-direction: column; }
+.tl-item { display: grid; grid-template-columns: 74px 24px 1fr; align-items: start; gap: var(--sp-2); }
+.tl-time { font-size: var(--fs-label); font-weight: 600; text-align: right; padding-top: 11px; font-variant-numeric: tabular-nums; color: var(--text); }
+.tl-rail { position: relative; display: grid; justify-items: center; align-self: stretch; }
+.tl-rail::before {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--border);
+}
+.tl-item:first-child .tl-rail::before { top: 16px; }
+.tl-item:last-child .tl-rail::before { bottom: calc(100% - 16px); }
+.tl-node {
+  position: relative; z-index: 1; margin-top: 9px;
+  width: 14px; height: 14px; border-radius: var(--r-full);
+  background: var(--bg); border: 2px solid var(--border);
+}
+.tl-node.key { background: var(--accent); border-color: var(--accent); width: 16px; height: 16px; margin-top: 8px; }
+.tl-body { padding: var(--sp-2) 0 14px var(--sp-1); }
+.tl-body b { font-size: var(--fs-body); font-weight: 600; display: block; }
+.tl-body span { font-size: var(--fs-caption); color: var(--text-secondary); display: block; margin-top: 1px; }
+.tl-item:last-child .tl-body { padding-bottom: 0; }
+
+/* 指标卡 */
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
+.metric { background: var(--surface); border-radius: var(--r-md); padding: 10px var(--sp-3); display: flex; flex-direction: column; gap: 2px; }
+.metric .m-v { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.metric .m-k { font-size: 11px; color: var(--text-secondary); line-height: 1.3; }
+
+/* 柱状图 */
+.chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 72px; }
+.bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.bar { width: 100%; border-radius: var(--r-sm); background: var(--accent); }
+.bar.over { background: var(--accent-quiet); border: 1px solid var(--accent); }
+.bar.none { background: var(--border); height: 6px !important; }
+.bar-lab { font-size: 11px; color: var(--text-secondary); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-3); font-size: 11px; color: var(--text-secondary); }
+.legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: baseline; }
+.legend .k1 { background: var(--accent); }
+.legend .k2 { background: var(--accent-quiet); border: 1px solid var(--accent); }
+.legend .k3 { background: var(--border); }
+
+/* 历史行 */
+.hist { display: flex; align-items: center; gap: var(--sp-3); padding: 6px 0; }
+.hist + .hist { border-top: 1px solid var(--border); }
+
+/* 底部 tab bar */
+/* ── 浮动玻璃导航栏（Apple liquid-glass 式，深色优先） ──
+   悬浮胶囊 + 背景模糊 + 顶部高光内阴影；不贴边、内容从下方穿过。 */
+.tabbar {
+  position: absolute; z-index: 20;
+  left: var(--sp-5); right: var(--sp-5); bottom: 44px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-1); padding: 6px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--surface-raised) 70%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  box-shadow:
+    0 10px 30px -12px color-mix(in srgb, var(--bg) 92%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text) 13%, transparent);
+}
+
+.tabbar a {
+  min-height: 46px; border-radius: var(--r-full);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--text-secondary); text-decoration: none; font-size: 11px; font-weight: 600;
+  transition: color .18s ease, background .18s ease;
+}
+/* 选中态：胶囊底 + 强调色，不用下划线或圆点 */
+.tabbar a.on {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+
+/* 悬浮导航会盖住内容，给正文补足底部留白 */
+.scr:has(.tabbar) .body { padding-bottom: 76px; }
+
+/* REST / Shield：更暗更安静 */
+.quietscreen .body { gap: var(--sp-5); }
+.pulse-dot { width: 8px; height: 8px; border-radius: var(--r-full); background: var(--accent); animation: pulse 3.6s ease-in-out infinite; flex: none; }
+@keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+
+/* 呼吸缓冲 */
+.breath { position: relative; width: 236px; height: 236px; display: grid; place-items: center; margin: 0 auto; }
+.breath .ring { position: absolute; inset: 0; border-radius: var(--r-full); border: 1px solid var(--accent); opacity: .25; animation: breathe 7.5s ease-in-out infinite; }
+.breath .ring.r2 { inset: 22px; animation-delay: .5s; opacity: .35; }
+.breath .ring.r3 { inset: 44px; animation-delay: 1s; opacity: .5; }
+.breath .core { position: absolute; inset: 66px; border-radius: var(--r-full); background: var(--accent-quiet); animation: breathe 7.5s ease-in-out infinite; }
+@keyframes breathe { 0%,100% { transform: scale(.9); } 50% { transform: scale(1.045); } }
+.breath .prog { position: absolute; inset: 0; transform: rotate(-90deg); }
+.breath .prog circle { fill: none; stroke-width: 3; stroke-linecap: round; }
+.breath .prog .track { stroke: var(--border); }
+.breath .prog .run { stroke: var(--accent); stroke-dasharray: 728; animation: sweep 15s linear infinite; }
+@keyframes sweep { from { stroke-dashoffset: 728; } to { stroke-dashoffset: 0; } }
+.breath .count { position: relative; z-index: 2; text-align: center; }
+
+/* 插画 */
+.art { display: block; width: 100%; height: auto; }
+.art .sky   { fill: var(--accent-quiet); }
+.art .moon  { fill: var(--accent); }
+.art .hill  { fill: var(--border); }
+.art .hill2 { fill: var(--surface-raised); }
+.art .star  { fill: var(--text-secondary); }
+.art .line  { fill: none; stroke: var(--border); stroke-width: 1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .breath .ring, .breath .core, .breath .prog .run, .pulse-dot { animation: none; }
+}
+
+/* ── 05 时间选择：时间本身可点（打开系统滚轮），± 对称等重 ── */
+.timeset { display: flex; align-items: center; justify-content: center; gap: var(--sp-4); }
+.step {
+  width: 44px; height: 44px; flex: none; border: 0;
+  border-radius: var(--r-full);
+  background: var(--surface-raised); color: var(--text-secondary);
+  display: grid; place-items: center; cursor: pointer;
+}
+.step:active { background: var(--accent-quiet); color: var(--accent); }
+.timeval {
+  display: inline-flex; align-items: baseline; gap: var(--sp-2);
+  min-height: var(--touch-min); padding: var(--sp-1) var(--sp-2);
+  border: 0; background: none; color: inherit; font: inherit;
+  cursor: pointer; border-radius: var(--r-md);
+}
+.timeval:active { background: var(--surface-raised); }
+.timeval .ampm { font-size: var(--fs-title); }
+.timeval .ic { color: var(--text-secondary); align-self: center; }
+.hr { height: 1px; background: var(--border); border: 0; margin: 0; }
+
+/* 带来源的快捷时间：说明「为什么是这个时间」 */
+.chip.pick .why { color: var(--text-secondary); font-weight: 400; }
+.chip.pick[aria-pressed="true"] .why { color: var(--accent); }
+
+/* ── 03 App 选择：iOS 由系统选择器返回，行由系统绘制 ── */
+.syslist { display: flex; flex-direction: column; gap: 1px; background: var(--border); border-radius: var(--r-md); overflow: hidden; }
+.sysrow {
+  display: flex; align-items: center; gap: var(--sp-3);
+  min-height: var(--touch-min); padding: var(--sp-2) var(--sp-3);
+  background: var(--surface); color: var(--text); font-size: var(--fs-label); font-weight: 400;
+}
+.sysrow .ic { color: var(--text-secondary); flex: none; }
+.sysrow .grow { font-weight: 600; }
+.sysrow .sys-tag { font-size: var(--fs-caption); color: var(--text-secondary); }
+
+/* ── 13 规划日历选择：从 Plan tonight 弹出的 sheet ──
+   父页面退到后面只露一条边；sheet 用 --surface，列表行用 --surface-raised（靠色差分区）。 */
+.sheet-peek {
+  flex: none; height: 10px; margin: var(--sp-1) var(--sp-5) 0;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: var(--surface); opacity: .55;
+}
+.sheet {
+  flex: 1 1 auto; min-height: 0;
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.sheet .grabber { width: 36px; height: 5px; border-radius: var(--r-full); background: var(--border); margin: var(--sp-2) auto 0; flex: none; }
+.sheet-nav { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--sp-3); }
+.sheet-nav b { font-size: var(--fs-body); font-weight: 600; }
+.sheet-nav .btn { justify-self: start; }
+
+.callist { display: flex; flex-direction: column; gap: 1px; background: var(--border); border-radius: var(--r-md); overflow: hidden; }
+.calrow {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; min-height: 56px; padding: var(--sp-2) var(--sp-4);
+  border: 0; background: var(--surface-raised); color: var(--text);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.calrow .grow { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-body); }
+.caldot { width: 12px; height: 12px; border-radius: var(--r-full); flex: none; display: inline-block; }
+.calrow .tick {
+  width: 22px; height: 22px; flex: none;
+  border-radius: var(--r-full); border: 1.5px solid var(--border);
+  display: grid; place-items: center; color: var(--on-accent);
+}
+.calrow .tick svg { opacity: 0; width: 14px; height: 14px; stroke-width: 2.4; }
+.calrow[aria-checked="true"] .tick { background: var(--accent); border-color: var(--accent); }
+.calrow[aria-checked="true"] .tick svg { opacity: 1; }
+
+/* ── 14 计划页的日历来源行：「From “…” · Change calendar」 ── */
+.calsrc { width: 100%; font-weight: 400; gap: var(--sp-2); }
+.calsrc .accent { font-weight: 600; }
+.calsrc .caldot { width: 8px; height: 8px; }
+
+/* ── 15 跨夜临时访问轻提醒：只改文案不改流程；排版随语气（DESIGN.md §8） ── */
+.streak { padding: 0 var(--sp-2); }
+.streak-msg { display: none; font-size: var(--fs-label); color: var(--text-secondary); }
+.streak-msg[data-tone="supportive"] { text-align: center; line-height: 1.6; }
+.streak-msg[data-tone="direct"] { line-height: 1.5; }
+.streak-msg[data-tone="direct"] b { color: var(--text); font-weight: 600; }
+.streak-msg[data-tone="analytical"] { line-height: 1.5; }
+.slot:has([data-tone-pick="supportive"][aria-pressed="true"]) .streak-msg[data-tone="supportive"],
+.slot:has([data-tone-pick="direct"][aria-pressed="true"]) .streak-msg[data-tone="direct"],
+.slot:has([data-tone-pick="analytical"][aria-pressed="true"]) .streak-msg[data-tone="analytical"] { display: block; }
+
+/* 画板说明区里的语气预览切换（不属于 App 界面） */
+.cap-tones { margin-top: var(--sp-2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.cap-tones .label { font-size: var(--fs-caption); margin-right: var(--sp-1); }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════ 图标精灵（内联 SVG，stroke 1.5，继承 currentColor） ══════════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.4V12l3.1 1.9"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6 9.8 17.4 19 6.9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M5.5 9.5 12 16l6.5-6.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19.5 12H4.8M10.8 6 4.8 12l6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 6v6.1c0 4.3-2.9 7.4-7 8.7-4.1-1.3-7-4.4-7-8.7V6Z"/><path d="M9.3 12.1l1.9 1.9 3.5-3.9"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.4" width="15" height="10.1" rx="3.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9.4a6 6 0 1 0-12 0c0 4.9-2 6.4-2 6.4h16s-2-1.5-2-6.4Z"/><path d="M13.7 19.1a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.1 3.6h2.8l1.5 3.9-2 1.5a12.3 12.3 0 0 0 5.6 5.6l1.5-2 3.9 1.5v2.8a2 2 0 0 1-2.2 2C10.6 18.4 5.6 13.4 4.9 5.8a2 2 0 0 1 2.2-2.2Z"/></symbol>
+  <symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="7"/><path d="M12 10.2v3.4l2.2 1.4M5.2 4.6 3 6.7M18.8 4.6 21 6.7"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M20.4 12.1c0 4.1-3.7 7.5-8.4 7.5a10 10 0 0 1-2.6-.34L4.6 20.8l1.2-3.4a7.1 7.1 0 0 1-2.2-5.3c0-4.1 3.8-7.5 8.4-7.5s8.4 3.4 8.4 7.5Z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 3.8 3.6 6v13.6L9 17.4l6 2.2 5.4-2.2V3.8L15 6Z"/><path d="M9 3.8v13.6M15 6v13.6"/></symbol>
+  <symbol id="i-transit" viewBox="0 0 24 24"><rect x="5" y="3.4" width="14" height="13" rx="3.4"/><path d="M5 11h14M8.2 20.6l1.6-4.2M15.8 20.6l-1.6-4.2"/><circle cx="8.8" cy="13.7" r=".95" fill="currentColor" stroke="none"/><circle cx="15.2" cy="13.7" r=".95" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5.2" width="18" height="13.6" rx="3.4"/><circle cx="9" cy="11" r="2.1"/><path d="M5.9 16.3a3.6 3.6 0 0 1 6.2 0M14.6 10.2h4.1M14.6 13.6h4.1"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3.4" y="6.4" width="17.2" height="13.2" rx="4"/><circle cx="12" cy="13" r="3.6"/><circle cx="17.3" cy="9.9" r=".95" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9.2 17.4V5.4l9.6-2v12"/><ellipse cx="6.7" cy="17.6" rx="2.5" ry="2.2"/><ellipse cx="16.3" cy="15.4" rx="2.5" ry="2.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="4.4"/><path d="m10.3 9.2 4.9 2.8-4.9 2.8Z"/></symbol>
+  <symbol id="i-forum" viewBox="0 0 24 24"><path d="M15.4 11.9c0 2.6-2.5 4.8-5.6 4.8a7.2 7.2 0 0 1-1.8-.22L4.7 17.7l.8-2.3a4.6 4.6 0 0 1-1.7-3.5c0-2.6 2.5-4.8 5.6-4.8s6 2.2 6 4.8Z"/><path d="M17.6 8.9c1.4.9 2.3 2.3 2.3 3.9 0 1.1-.4 2.1-1.2 3l.8 2.2-2.7-1"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M8.4 8.4h7.2a5.5 5.5 0 0 1 5.4 6.5l-.4 2.2a2.4 2.4 0 0 1-4.3 1l-1.3-1.7H9l-1.3 1.7a2.4 2.4 0 0 1-4.3-1l-.4-2.2A5.5 5.5 0 0 1 8.4 8.4Z"/><path d="M7 11.4v3M5.5 12.9h3M15.6 12h.01M17.6 14h.01"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.8 4.4h2.3l2.3 10.3h9.4l2.2-7.3H6.5"/><circle cx="9.6" cy="19" r="1.6"/><circle cx="16.4" cy="19" r="1.6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3.5 18.8V9.2M3.5 13.6h17M20.5 18.8v-5.2a4 4 0 0 0-4-4H9.9v4"/><circle cx="7.1" cy="11.3" r="1.9"/></symbol>
+  <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 3.4v3.9M5.4 10 4 8.6M18.6 10 20 8.6M2.8 17h18.4M6.4 17a5.6 5.6 0 0 1 11.2 0"/><path d="M9.4 20.6h5.2"/></symbol>
+  <symbol id="i-leave" viewBox="0 0 24 24"><path d="M14 3.6H6.6a2 2 0 0 0-2 2v12.8a2 2 0 0 0 2 2H14"/><path d="M11 12h9.4M16.9 8.5 20.4 12l-3.5 3.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4.6h11.4l-2.1 3.7 2.1 3.7H6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7.6 20v-5.6M12 20V8.2M16.4 20v-8.6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6 17 17M7 7 5.4 5.4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5.2M12 7.9h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.4 13.7 9 19.2 10.7 13.7 12.4 12 18 10.3 12.4 4.8 10.7 10.3 9Z"/><path d="M18.6 3.4v3M17.1 4.9h3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 12c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0 3.2-3.2 4.8 0 3.2 3.2 4.6 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4.3L19.4 8.9a2.1 2.1 0 0 0 0-3l-1.3-1.3a2.1 2.1 0 0 0-3 0L4 15.7Z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.4" r="7.4"/><path d="M12 9.6v3.8h3.2M9.6 2.8h4.8"/></symbol>
+</defs></svg>
+
+<!-- ══════════════════════════ 画板顶栏：主题切换 ══════════════════════════ -->
+<header class="toolbar">
+  <div class="toolbar-brand">
+    <b>Somnia REST</b>
+    <span>高保真交互原型 · 15 屏 · iPhone 15 Pro 393×852pt</span>
+  </div>
+  <div class="themebar" role="group" aria-label="主题切换">
+    <span class="themebar-label">主题</span>
+    <button class="theme-btn" data-set-theme="moonlit"  aria-pressed="true"><span class="swatch" data-theme="moonlit"><i></i></span>Moonlit 月光墨</button>
+    <button class="theme-btn" data-set-theme="dusk"     aria-pressed="false"><span class="swatch" data-theme="dusk"><i></i></span>Dusk 暖暮</button>
+    <button class="theme-btn" data-set-theme="lavender" aria-pressed="false"><span class="swatch" data-theme="lavender"><i></i></span>Lavender 薰衣草</button>
+    <button class="theme-btn" data-set-theme="paper"    aria-pressed="false"><span class="swatch" data-theme="paper"><i></i></span>Paper 纸月</button>
+  </div>
+  <p class="toolbar-note">切换后 15 屏同时改变。屏内的滑块、分段控件、勾选项与原因标签均可点击试用。所有颜色取自 <code>design/tokens.css</code>。</p>
+</header>
+
+<main class="board">
+
+<!-- ═══════════════════ 01 Welcome ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:41</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <div class="spacer"></div>
+      <svg class="art" viewBox="0 0 330 200" aria-hidden="true">
+        <circle class="star" cx="42" cy="34" r="1.6" opacity=".8"/><circle class="star" cx="86" cy="18" r="1.1" opacity=".55"/>
+        <circle class="star" cx="128" cy="46" r="1.4" opacity=".65"/><circle class="star" cx="272" cy="28" r="1.3" opacity=".6"/>
+        <circle class="star" cx="300" cy="62" r="1" opacity=".45"/><circle class="star" cx="60" cy="74" r="1" opacity=".4"/>
+        <circle class="sky" cx="215" cy="62" r="52" opacity=".55"/>
+        <path class="moon" d="M239 40a30 30 0 1 1-25.6 45.5A24 24 0 0 0 239 40Z"/>
+        <circle class="hill2" cx="66" cy="284" r="142" opacity=".9"/>
+        <circle class="hill" cx="256" cy="266" r="120"/>
+      </svg>
+      <div class="spacer"></div>
+      <div class="stack stack-3">
+        <p class="eyebrow">Somnia REST</p>
+        <h1 class="h1">Tomorrow starts<br>with tonight.</h1>
+      </div>
+      <div class="stack stack-3" style="margin-top:var(--sp-2)">
+        <div class="row"><svg class="ic sm accent"><use href="#i-clock"/></svg><span class="lede">A deadline based on tomorrow</span></div>
+        <div class="row"><svg class="ic sm accent"><use href="#i-wave"/></svg><span class="lede">A pause before you keep scrolling</span></div>
+        <div class="row"><svg class="ic sm accent"><use href="#i-chart"/></svg><span class="lede">Progress you can look back on</span></div>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary">Get started</button>
+      <p class="cap-t" style="text-align:center">Saved on this device. No account needed.</p>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">01</span><span class="en">Welcome</span><span class="zh">落地页 · 产品主张三句话</span></div>
+</section>
+
+<!-- ═══════════════════ 02 Onboarding 1/3 ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:41</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <div class="row between">
+        <p class="eyebrow">Step 1 of 3</p>
+        <button class="btn btn-ghost sm" style="padding:0 var(--sp-2)">Skip</button>
+      </div>
+      <div class="stack stack-2">
+        <h2 class="h2">Your Routine</h2>
+        <p class="lede">Set this once. Everything tonight is counted backwards from it.</p>
+      </div>
+
+      <div class="card stack stack-4" style="padding:var(--sp-4) var(--sp-4) var(--sp-3)">
+        <div class="slider-row" data-slider data-unit="hm">
+          <div class="slider-head"><span><b>Sleep time</b> <span class="scale-in">4–12h</span></span><span class="val">7h 30m</span></div>
+          <input type="range" min="240" max="720" step="15" value="450" aria-label="Sleep time">
+        </div>
+        <div class="slider-row" data-slider data-unit="m">
+          <div class="slider-head"><span><b>Wind-down time</b> <span class="scale-in">0–2h</span></span><span class="val">20 min</span></div>
+          <input type="range" min="0" max="120" step="5" value="20" aria-label="Wind-down time">
+        </div>
+        <div class="slider-row" data-slider data-unit="m">
+          <div class="slider-head"><span><b>Getting ready</b> <span class="scale-in">0–3h</span></span><span class="val">25 min</span></div>
+          <input type="range" min="0" max="180" step="5" value="25" aria-label="Getting ready">
+        </div>
+        <div class="slider-row" data-slider data-unit="m">
+          <div class="slider-head"><span><b>Travel time</b> <span class="scale-in">0–3h</span></span><span class="val">25 min</span></div>
+          <input type="range" min="0" max="180" step="5" value="25" aria-label="Travel time">
+        </div>
+      </div>
+
+      <div class="card quiet row" style="gap:var(--sp-3)">
+        <svg class="ic sm accent"><use href="#i-info"/></svg>
+        <p class="cap-t">With these, a <span class="strong">8:30 AM</span> start puts tonight's deadline at <span class="strong accent">11:50 PM</span>. You can change any of it later.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot"><button class="btn btn-primary">Continue<svg class="ic sm"><use href="#i-chev"/></svg></button></div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">02</span><span class="en">Onboarding 1/3 · Your Routine</span><span class="zh">四个作息滑块（可拖动）</span></div>
+</section>
+
+<!-- ═══════════════════ 03 Onboarding 2/3 ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:41</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <p class="eyebrow">Step 2 of 3</p>
+      <div class="stack stack-2">
+        <h2 class="h2">Your Apps</h2>
+        <p class="lede">Pick what steps aside during REST Mode.</p>
+      </div>
+
+      <!-- 新增：iOS 屏幕使用时间 / Family Controls 授权引导 -->
+      <div class="card raised stack stack-3" style="padding:var(--sp-3) var(--sp-4)">
+        <div class="row">
+          <span class="ic-box on" style="width:34px;height:34px"><svg class="ic sm"><use href="#i-shield"/></svg></span>
+          <b class="grow" style="font-size:var(--fs-body)">Allow Screen Time access</b>
+          <span class="cap-t">Once</span>
+        </div>
+        <p class="cap-t">Apple's Screen Time (Family Controls) is what actually pauses the apps you pick. Apple's own picker opens next — we get a private token, never your app list.</p>
+        <div class="row" style="gap:var(--sp-2)">
+          <button class="btn btn-primary sm" style="flex:1"><svg class="ic sm"><use href="#i-check"/></svg>Choose apps</button>
+          <button class="btn btn-ghost sm">Why?</button>
+        </div>
+      </div>
+
+      <div class="stack stack-2">
+        <p class="label" style="font-size:var(--fs-caption)">Stepping aside during REST Mode · 3 apps, 1 category</p>
+        <div class="syslist">
+          <div class="sysrow"><svg class="ic sm"><use href="#i-camera"/></svg><span class="grow">Instagram</span><span class="sys-tag">App</span></div>
+          <div class="sysrow"><svg class="ic sm"><use href="#i-music"/></svg><span class="grow">TikTok</span><span class="sys-tag">App</span></div>
+          <div class="sysrow"><svg class="ic sm"><use href="#i-play"/></svg><span class="grow">YouTube</span><span class="sys-tag">App</span></div>
+          <div class="sysrow"><svg class="ic sm"><use href="#i-forum"/></svg><span class="grow">Social</span><span class="sys-tag">Category</span></div>
+        </div>
+        <p class="cap-t">These rows are drawn by iOS from your picker selection. Somnia only holds an opaque token, so the names never reach our code, our storage or our analytics.</p>
+      </div>
+
+      <div class="card stack stack-2">
+        <div class="row" style="gap:var(--sp-2)"><svg class="ic sm accent"><use href="#i-lock"/></svg><b style="font-size:var(--fs-label)">Essentials are never restricted</b></div>
+        <div class="row" style="gap:var(--sp-4);color:var(--text-secondary)">
+          <svg class="ic sm"><use href="#i-phone"/></svg>
+          <svg class="ic sm"><use href="#i-alarm"/></svg>
+          <svg class="ic sm"><use href="#i-msg"/></svg>
+          <svg class="ic sm"><use href="#i-map"/></svg>
+          <svg class="ic sm"><use href="#i-transit"/></svg>
+          <svg class="ic sm"><use href="#i-id"/></svg>
+        </div>
+        <p class="cap-t">Phone, alarms, messages, maps, transit and your university login stay open all night.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot"><button class="btn btn-primary">Continue<svg class="ic sm"><use href="#i-chev"/></svg></button></div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">03</span><span class="en">Onboarding 2/3 · Your Apps</span><span class="zh">系统选择器返回结果（不可枚举 App 列表）+ 授权引导 + Essentials 豁免</span></div>
+</section>
+
+<!-- ═══════════════════ 04 Onboarding 3/3 ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:41</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <p class="eyebrow">Step 3 of 3</p>
+      <div class="stack stack-2">
+        <h2 class="h2">Your Feedback</h2>
+        <p class="lede">How should Somnia talk to you when it looks back on a week?</p>
+      </div>
+
+      <div class="stack stack-3" data-choice-group>
+        <button class="opt" aria-pressed="true" style="flex-direction:column;gap:var(--sp-2);padding:var(--sp-4)">
+          <span class="row" style="width:100%">
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+            <b class="grow" style="font-size:var(--fs-body)">Supportive</b>
+            <span class="cap-t">Default</span>
+          </span>
+          <span class="cap-t" style="padding-left:34px;text-align:left">“You reached morning five nights this week. Thursday was a long one — that's a good week, not a perfect one.”</span>
+        </button>
+        <button class="opt" aria-pressed="false" style="flex-direction:column;gap:var(--sp-2);padding:var(--sp-4)">
+          <span class="row" style="width:100%">
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+            <b class="grow" style="font-size:var(--fs-body)">Direct</b>
+          </span>
+          <span class="cap-t" style="padding-left:34px;text-align:left">“Four of six planned nights finished without an override. 34 access minutes. Thursday is the one to plan around.”</span>
+        </button>
+        <button class="opt" aria-pressed="false" style="flex-direction:column;gap:var(--sp-2);padding:var(--sp-4)">
+          <span class="row" style="width:100%">
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+            <b class="grow" style="font-size:var(--fs-body)">Analytical</b>
+          </span>
+          <span class="cap-t" style="padding-left:34px;text-align:left">“Access requests cluster on Tuesday and Thursday, both after 11:30 PM deadlines. Median request length: 12 min.”</span>
+        </button>
+      </div>
+
+      <div class="card quiet row">
+        <svg class="ic sm accent"><use href="#i-info"/></svg>
+        <p class="cap-t">Tone only changes wording. It never changes what's restricted, and it's never used to judge you.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary">Finish setup</button>
+      <p class="cap-t" style="text-align:center">You can switch tone any time in Settings.</p>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">04</span><span class="en">Onboarding 3/3 · Your Feedback</span><span class="zh">三种反馈语气（可点击切换）</span></div>
+</section>
+
+<!-- ═══════════════════ 05 Plan tonight ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:36</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <div class="row between">
+        <div class="stack stack-1">
+          <p class="eyebrow">Wednesday, March 12</p>
+          <h2 class="h2">Plan tonight</h2>
+        </div>
+        <span class="ic-box"><svg class="ic"><use href="#i-gear"/></svg></span>
+      </div>
+      <p class="lede">When does tomorrow start?</p>
+
+      <div class="seg" role="tablist" data-choice-group data-attr="aria-selected">
+        <button role="tab" aria-selected="true"><svg class="ic sm"><use href="#i-clock"/></svg>Quick Set</button>
+        <button role="tab" aria-selected="false"><svg class="ic sm"><use href="#i-calendar"/></svg>Calendar</button>
+      </div>
+
+      <div class="card stack stack-3" style="padding:var(--sp-5) var(--sp-4)">
+        <p class="label" style="text-align:center">First commitment tomorrow</p>
+        <div class="timeset">
+          <button class="step" aria-label="Earlier by 5 minutes"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <button class="timeval" aria-haspopup="dialog" aria-label="8:30 AM, tap to open the time picker">
+            <span class="num-lg">8:30 <span class="ampm">AM</span></span>
+            <svg class="ic sm"><use href="#i-chev-d"/></svg>
+          </button>
+          <button class="step" aria-label="Later by 5 minutes"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+        <p class="cap-t" style="text-align:center">Tap the time for the full picker · buttons nudge 5 min</p>
+        <hr class="hr">
+        <div class="chips" style="justify-content:center" data-choice-group>
+          <button class="chip pick" aria-pressed="true"><svg class="ic sm"><use href="#i-bed"/></svg>8:30 <span class="why">· your usual Thursday</span></button>
+          <button class="chip pick" aria-pressed="false"><svg class="ic sm"><use href="#i-calendar"/></svg>9:15 <span class="why">· CS3200 lecture</span></button>
+        </div>
+      </div>
+
+      <button class="opt" aria-pressed="true" data-toggle>
+        <span class="tick sq"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span class="grow" style="font-size:var(--fs-label)">Remember this time for Thursdays</span>
+      </button>
+
+      <div class="card quiet stack stack-2">
+        <div class="row between">
+          <span class="label">Suggested REST deadline</span>
+          <svg class="ic sm accent"><use href="#i-moon"/></svg>
+        </div>
+        <div class="row between" style="align-items:baseline">
+          <span class="num-lg accent">11:50 <span style="font-size:var(--fs-title)">PM</span></span>
+          <span class="cap-t">in 2h 14m</span>
+        </div>
+        <p class="cap-t">7h 30m sleep · 20m wind-down · 25m getting ready · 25m travel</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary">Review my plan<svg class="ic sm"><use href="#i-chev"/></svg></button>
+      <p class="cap-t" style="text-align:center">Calendar is optional. Quick Set always works.</p>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">05</span><span class="en">Plan tonight</span><span class="zh">点时间开系统滚轮 · ± 微调 5 分钟 · 带来源的快捷时间</span></div>
+</section>
+
+<!-- ═══════════════════ 06 Review plan ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:36</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body">
+      <div class="row" style="gap:var(--sp-3)">
+        <span class="ic-box" style="width:36px;height:36px;cursor:pointer"><svg class="ic sm"><use href="#i-back"/></svg></span>
+        <h3 class="h3 grow">Review plan</h3>
+      </div>
+      <p class="lede" style="font-size:var(--fs-label)">Every step traces back to a setting you chose.</p>
+
+      <div class="card tl" style="padding:var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-3)">
+        <div class="tl-item">
+          <span class="tl-time">11:50 PM</span>
+          <span class="tl-rail"><span class="tl-node key"></span></span>
+          <span class="tl-body"><b>REST deadline</b><span>The four apps you picked step aside</span></span>
+        </div>
+        <div class="tl-item">
+          <span class="tl-time">11:50 PM</span>
+          <span class="tl-rail"><span class="tl-node"></span></span>
+          <span class="tl-body"><b>Wind-down begins</b><span>Wind-down time · 20 min</span></span>
+        </div>
+        <div class="tl-item">
+          <span class="tl-time">12:10 AM</span>
+          <span class="tl-rail"><span class="tl-node key"></span></span>
+          <span class="tl-body"><b>Intended bedtime</b><span>Sleep time · 7h 30m</span></span>
+        </div>
+        <div class="tl-item">
+          <span class="tl-time">7:40 AM</span>
+          <span class="tl-rail"><span class="tl-node key"></span></span>
+          <span class="tl-body"><b>Wake up</b><span>Getting ready · 25 min</span></span>
+        </div>
+        <div class="tl-item">
+          <span class="tl-time">8:05 AM</span>
+          <span class="tl-rail"><span class="tl-node"></span></span>
+          <span class="tl-body"><b>Leave</b><span>Travel time · 25 min</span></span>
+        </div>
+        <div class="tl-item">
+          <span class="tl-time">8:30 AM</span>
+          <span class="tl-rail"><span class="tl-node key"></span></span>
+          <span class="tl-body"><b>First commitment</b><span>Set by you · Quick Set</span></span>
+        </div>
+      </div>
+
+      <button class="card row between" style="width:100%;border:0;font:inherit;color:var(--text);cursor:pointer;text-align:left">
+        <span class="row" style="gap:var(--sp-3)"><svg class="ic sm accent"><use href="#i-info"/></svg><span style="font-size:var(--fs-label)">How was this calculated?</span></span>
+        <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-chev"/></svg>
+      </button>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary">Confirm plan</button>
+      <button class="btn btn-ghost">Adjust my routine instead</button>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">06</span><span class="en">Review plan</span><span class="zh">反向倒推时间线 · 每步标注来源参数</span></div>
+</section>
+
+<!-- ═══════════════════ 07 Tonight, planned ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:36</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <div class="row between">
+        <p class="eyebrow">Wednesday, March 12</p>
+        <span class="row" style="gap:6px"><svg class="ic sm accent"><use href="#i-check"/></svg><span class="cap-t">Plan saved</span></span>
+      </div>
+      <h2 class="h2">Tonight, planned</h2>
+
+      <div class="card quiet stack stack-3" style="padding:var(--sp-5) var(--sp-4)">
+        <svg class="art" viewBox="0 0 300 68" style="height:46px" aria-hidden="true">
+          <circle class="star" cx="24" cy="16" r="1.3" opacity=".6"/><circle class="star" cx="62" cy="34" r="1" opacity=".45"/>
+          <circle class="star" cx="238" cy="14" r="1.2" opacity=".55"/><circle class="star" cx="276" cy="40" r="1" opacity=".4"/>
+          <path class="moon" d="M158 8a26 26 0 1 0 22 39.5A21 21 0 0 1 158 8Z"/>
+          <path class="line" d="M0 60h300"/>
+        </svg>
+        <div class="stack stack-1" style="align-items:center">
+          <span class="label">REST Mode begins at</span>
+          <span class="num-lg accent">11:50 <span style="font-size:var(--fs-title)">PM</span></span>
+          <span class="cap-t">in 2 hours 14 minutes</span>
+        </div>
+      </div>
+
+      <div class="row" style="gap:var(--sp-2)">
+        <div class="card grow stack stack-1" style="padding:var(--sp-3)">
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-bed"/></svg>
+          <b class="tnum" style="font-size:var(--fs-label)">12:10 AM</b><span class="cap-t">Bedtime</span>
+        </div>
+        <div class="card grow stack stack-1" style="padding:var(--sp-3)">
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-sunrise"/></svg>
+          <b class="tnum" style="font-size:var(--fs-label)">7:40 AM</b><span class="cap-t">Wake up</span>
+        </div>
+        <div class="card grow stack stack-1" style="padding:var(--sp-3)">
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-flag"/></svg>
+          <b class="tnum" style="font-size:var(--fs-label)">8:30 AM</b><span class="cap-t">First thing</span>
+        </div>
+      </div>
+
+      <div class="card stack stack-3">
+        <div class="row between">
+          <span class="label">Stepping aside tonight</span>
+          <span class="cap-t">4 apps</span>
+        </div>
+        <div class="chips">
+          <span class="chip"><svg class="ic sm"><use href="#i-camera"/></svg>Instagram</span>
+          <span class="chip"><svg class="ic sm"><use href="#i-music"/></svg>TikTok</span>
+          <span class="chip"><svg class="ic sm"><use href="#i-play"/></svg>YouTube</span>
+          <span class="chip"><svg class="ic sm"><use href="#i-forum"/></svg>Reddit</span>
+        </div>
+        <div class="row" style="gap:var(--sp-2)"><svg class="ic sm accent"><use href="#i-bell"/></svg><span class="cap-t">We'll nudge you at 11:45 PM. Nothing locks before then.</span></div>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="stack stack-2">
+        <button class="btn btn-primary">Begin REST Mode now</button>
+        <button class="btn btn-ghost">Adjust plan</button>
+      </div>
+    </div>
+
+    <nav class="tabbar">
+      <a href="#" class="on"><svg class="ic sm"><use href="#i-moon"/></svg>Today</a>
+      <a href="#"><svg class="ic sm"><use href="#i-chart"/></svg>Progress</a>
+      <a href="#"><svg class="ic sm"><use href="#i-gear"/></svg>Settings</a>
+    </nav>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">07</span><span class="en">Tonight, planned</span><span class="zh">计划确认后的 Home 态</span></div>
+</section>
+
+<!-- ═══════════════════ 08 REST Mode active ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr quietscreen">
+    <div class="statusbar"><span class="tnum">12:02</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <div class="row" style="gap:var(--sp-2)">
+        <span class="pulse-dot"></span>
+        <p class="eyebrow">REST Mode · active</p>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="stack stack-3" style="align-items:center;text-align:center">
+        <svg class="art" viewBox="0 0 200 92" style="width:200px" aria-hidden="true">
+          <circle class="sky" cx="100" cy="48" r="44" opacity=".45"/>
+          <path class="moon" d="M116 22a26 26 0 1 0 22 39.5A21 21 0 0 1 116 22Z"/>
+          <circle class="star" cx="44" cy="24" r="1.3" opacity=".55"/><circle class="star" cx="164" cy="72" r="1.1" opacity=".4"/>
+        </svg>
+        <span class="label">Until your wake-up time, 7:40 AM</span>
+        <span class="num-lg" style="font-size:52px">7h 38m</span>
+        <span class="cap-t">Started 11:50 PM · Bedtime 12:10 AM</span>
+      </div>
+      <div class="spacer"></div>
+
+      <div class="card stack stack-2">
+        <span class="label">Set aside right now</span>
+        <div class="stack" style="gap:var(--sp-1)">
+          <div class="row"><svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-camera"/></svg><span class="grow" style="font-size:var(--fs-label)">Instagram</span><span class="cap-t">Paused</span></div>
+          <div class="row"><svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-music"/></svg><span class="grow" style="font-size:var(--fs-label)">TikTok</span><span class="cap-t">Paused</span></div>
+          <div class="row"><svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-play"/></svg><span class="grow" style="font-size:var(--fs-label)">YouTube</span><span class="cap-t">Paused</span></div>
+          <div class="row"><svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-forum"/></svg><span class="grow" style="font-size:var(--fs-label)">Reddit</span><span class="cap-t">Paused</span></div>
+        </div>
+      </div>
+
+      <div class="row" style="gap:var(--sp-3);padding:0 var(--sp-1)">
+        <svg class="ic sm accent"><use href="#i-lock"/></svg>
+        <p class="cap-t">Phone, alarms, messages, maps, transit and your university login stay open — they never require a countdown.</p>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="row" style="gap:var(--sp-2)">
+        <button class="btn btn-outline" style="flex:1">End session</button>
+        <button class="btn btn-ghost" style="flex:1">View progress</button>
+      </div>
+    </div>
+
+    <nav class="tabbar">
+      <a href="#" class="on"><svg class="ic sm"><use href="#i-moon"/></svg>Today</a>
+      <a href="#"><svg class="ic sm"><use href="#i-chart"/></svg>Progress</a>
+      <a href="#"><svg class="ic sm"><use href="#i-gear"/></svg>Settings</a>
+    </nav>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">08</span><span class="en">REST Mode active</span><span class="zh">进行中 · 倒计时 + 受限 App 列表</span></div>
+</section>
+
+<!-- ═══════════════════ 09 Shield ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr quietscreen">
+    <div class="statusbar"><span class="tnum">12:14</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <div class="spacer"></div>
+      <div class="stack stack-4" style="align-items:center;text-align:center">
+        <span class="chip"><svg class="ic sm"><use href="#i-camera"/></svg>Instagram</span>
+        <svg class="art" viewBox="0 0 220 130" style="width:220px" aria-hidden="true">
+          <circle class="sky" cx="110" cy="66" r="60" opacity=".4"/>
+          <circle class="sky" cx="110" cy="66" r="42" opacity=".5"/>
+          <path class="moon" d="M126 38a26 26 0 1 0 22 39.6A21 21 0 0 1 126 38Z"/>
+          <circle class="star" cx="42" cy="30" r="1.4" opacity=".5"/><circle class="star" cx="184" cy="46" r="1.1" opacity=".4"/>
+          <circle class="star" cx="66" cy="106" r="1.1" opacity=".35"/><circle class="star" cx="172" cy="100" r="1.3" opacity=".45"/>
+        </svg>
+        <h2 class="h2" style="max-width:280px">This can wait<br>until morning.</h2>
+        <p class="lede" style="max-width:290px;font-size:var(--fs-body)">You're aiming to be asleep by <span class="strong">12:10 AM</span>, up at <span class="strong">7:40 AM</span>. There's still time for that.</p>
+      </div>
+      <div class="spacer"></div>
+
+      <div class="row" style="gap:var(--sp-3);justify-content:center">
+        <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-lock"/></svg>
+        <p class="cap-t" style="text-align:left;max-width:270px">Phone, messages and alarms are still open, as always.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot" style="padding-bottom:var(--sp-2)">
+      <button class="btn btn-soft accent">Close app</button>
+      <button class="btn btn-ghost">I need this right now</button>
+      <p class="cap-t" style="text-align:center">You set this rule at 9:36 PM tonight.</p>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">09</span><span class="en">Shield</span><span class="zh">全新设计 · REST Mode 拦截屏（两个出口）</span></div>
+</section>
+
+<!-- ═══════════════════ 10 Access Request · reason ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr quietscreen">
+    <div class="statusbar"><span class="tnum">12:14</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <div class="row" style="gap:var(--sp-3)">
+        <span class="ic-box" style="width:36px;height:36px;cursor:pointer"><svg class="ic sm"><use href="#i-back"/></svg></span>
+        <span class="grow"></span>
+        <span class="chip"><svg class="ic sm"><use href="#i-camera"/></svg>Instagram</span>
+      </div>
+
+      <div class="stack stack-2">
+        <h2 class="h2">What's going on?</h2>
+        <p class="lede">No wrong answer. This is only for your own history.</p>
+      </div>
+
+      <div class="stack stack-2" data-choice-group>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          <span class="grow">Waiting on something important</span>
+        </button>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          <span class="grow">Something came up</span>
+        </button>
+        <button class="opt" aria-checked="true" style="flex-direction:column;gap:var(--sp-1)">
+          <span class="row" style="width:100%">
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+            <span class="grow">I just want to scroll</span>
+          </span>
+          <span class="cap-t" style="padding-left:34px;text-align:left">Fair enough. It gets logged the same as any other reason.</span>
+        </button>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-pen"/></svg></span>
+          <span class="grow">Something else — add a note</span>
+        </button>
+      </div>
+
+      <div class="stack stack-2">
+        <span class="label">Open it for</span>
+        <div class="seg on-accent" data-choice-group data-attr="aria-selected">
+          <button aria-selected="false">5 min</button>
+          <button aria-selected="true">10 min</button>
+          <button aria-selected="false">15 min</button>
+        </div>
+      </div>
+
+      <div class="card row">
+        <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-timer"/></svg>
+        <p class="cap-t">Instagram re-locks on its own at <span class="strong">12:25 AM</span>, and these 10 minutes join tonight's access minutes.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot" style="padding-bottom:var(--sp-2)">
+      <button class="btn btn-primary">Continue</button>
+      <button class="btn btn-ghost">Never mind — close the app</button>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">10</span><span class="en">Access Request · Reason</span><span class="zh">全新设计 · 原因标签 + 时长（诚实选项零羞辱）</span></div>
+</section>
+
+<!-- ═══════════════════ 11 Access Request · buffer ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr quietscreen">
+    <div class="statusbar"><span class="tnum">12:15</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg">
+      <div class="spacer"></div>
+      <div class="breath">
+        <span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="core"></span>
+        <svg class="prog" viewBox="0 0 236 236" aria-hidden="true">
+          <circle class="track" cx="118" cy="118" r="115.8"/>
+          <circle class="run" cx="118" cy="118" r="115.8"/>
+        </svg>
+        <span class="count">
+          <span class="num-lg" data-countdown="15" style="font-size:56px">15</span>
+          <span class="label" style="display:block;margin-top:var(--sp-1)">seconds</span>
+        </span>
+      </div>
+
+      <div class="stack stack-3" style="align-items:center;text-align:center;margin-top:var(--sp-6)">
+        <h2 class="h2">Take a breath.</h2>
+        <p class="lede" style="max-width:290px">Instagram will open on its own when this finishes. Nothing to tap, nothing to earn.</p>
+      </div>
+      <div class="spacer"></div>
+
+      <div class="card row">
+        <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-timer"/></svg>
+        <p class="cap-t">Then 10 minutes, re-locking at 12:25 AM. Reason saved: <span class="strong">I just want to scroll</span>.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot" style="padding-bottom:var(--sp-2)">
+      <button class="btn btn-ghost">Actually, I'm good — close this</button>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">11</span><span class="en">Access Request · Buffer</span><span class="zh">全新设计 · 15 秒呼吸式缓冲（动画运行中）</span></div>
+</section>
+
+<!-- ═══════════════════ 12 Progress ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">8:12</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="18" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-2)">
+      <div class="row between">
+        <h2 class="h2">Progress</h2>
+        <span class="ic-box"><svg class="ic"><use href="#i-gear"/></svg></span>
+      </div>
+
+      <div class="seg" role="tablist" data-choice-group data-attr="aria-selected">
+        <button role="tab" aria-selected="true">This week</button>
+        <button role="tab" aria-selected="false">Last 4 weeks</button>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span class="m-v">5<span style="font-size:var(--fs-body);color:var(--text-secondary)">/6</span></span><span class="m-k">Reached morning</span></div>
+        <div class="metric"><span class="m-v">67<span style="font-size:var(--fs-body);color:var(--text-secondary)">%</span></span><span class="m-k">No-override finish rate</span></div>
+        <div class="metric"><span class="m-v">34<span style="font-size:var(--fs-body);color:var(--text-secondary)">m</span></span><span class="m-k">Access minutes</span></div>
+      </div>
+
+      <div class="card stack stack-2">
+        <div class="row between">
+          <span class="label">Nights this week</span>
+          <span class="cap-t">Mar 9 – Mar 15</span>
+        </div>
+        <div class="chart">
+          <span class="bar-col"><span class="bar" style="height:88%"></span><span class="bar-lab">M</span></span>
+          <span class="bar-col"><span class="bar over" style="height:80%"></span><span class="bar-lab">T</span></span>
+          <span class="bar-col"><span class="bar" style="height:90%"></span><span class="bar-lab">W</span></span>
+          <span class="bar-col"><span class="bar over" style="height:56%"></span><span class="bar-lab">T</span></span>
+          <span class="bar-col"><span class="bar" style="height:76%"></span><span class="bar-lab">F</span></span>
+          <span class="bar-col"><span class="bar none"></span><span class="bar-lab">S</span></span>
+          <span class="bar-col"><span class="bar" style="height:84%"></span><span class="bar-lab">S</span></span>
+        </div>
+        <div class="legend">
+          <span><i class="k1"></i>No override</span>
+          <span><i class="k2"></i>Used access</span>
+          <span><i class="k3"></i>No plan</span>
+        </div>
+      </div>
+
+      <div class="card quiet stack stack-2">
+        <div class="row" style="gap:var(--sp-2)"><svg class="ic sm accent"><use href="#i-sparkle"/></svg><span class="label">Supportive</span></div>
+        <p style="font-size:var(--fs-label);line-height:1.5">Five of six planned nights reached morning. Thursday ran long — one night doesn't undo the other five.</p>
+      </div>
+
+      <div class="card stack stack-1" style="padding:var(--sp-2) var(--sp-4)">
+        <div class="hist">
+          <span class="ic-box on" style="width:32px;height:32px"><svg class="ic sm"><use href="#i-check"/></svg></span>
+          <span class="grow stack stack-1"><b style="font-size:var(--fs-label)">Wed, Mar 12</b><span class="cap-t tnum">11:50 PM → 7:40 AM · no requests</span></span>
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-chev"/></svg>
+        </div>
+        <div class="hist">
+          <span class="ic-box" style="width:32px;height:32px"><svg class="ic sm"><use href="#i-timer"/></svg></span>
+          <span class="grow stack stack-1"><b style="font-size:var(--fs-label)">Tue, Mar 11</b><span class="cap-t tnum">11:35 PM → 7:15 AM · 1 request · 10m</span></span>
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-chev"/></svg>
+        </div>
+        <div class="hist">
+          <span class="ic-box on" style="width:32px;height:32px"><svg class="ic sm"><use href="#i-check"/></svg></span>
+          <span class="grow stack stack-1"><b style="font-size:var(--fs-label)">Mon, Mar 10</b><span class="cap-t tnum">11:50 PM → 7:40 AM · no requests</span></span>
+          <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-chev"/></svg>
+        </div>
+      </div>
+
+      <p class="cap-t" style="text-align:center">These numbers don't measure sleep duration or quality.</p>
+      <div class="spacer"></div>
+    </div>
+
+    <nav class="tabbar">
+      <a href="#"><svg class="ic sm"><use href="#i-moon"/></svg>Today</a>
+      <a href="#" class="on"><svg class="ic sm"><use href="#i-chart"/></svg>Progress</a>
+      <a href="#"><svg class="ic sm"><use href="#i-gear"/></svg>Settings</a>
+    </nav>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">12</span><span class="en">Progress</span><span class="zh">三个核心指标 + 每日柱状图 + 语气化文案 + Session 历史</span></div>
+</section>
+
+<!-- ═══════════════════ 13 Planning calendar (sheet) ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:37</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="sheet-peek" aria-hidden="true"></div>
+    <div class="sheet" role="dialog" aria-label="Planning calendar">
+      <span class="grabber" aria-hidden="true"></span>
+      <div class="sheet-nav">
+        <button class="btn btn-ghost sm">Cancel</button>
+        <b>Planning calendar</b>
+        <span></span>
+      </div>
+
+      <div class="body" style="gap:var(--sp-4)">
+        <div class="stack stack-2">
+          <h2 class="h2">Choose one calendar to plan from.</h2>
+          <p class="label">Somnia uses the start time of the first timed event in this calendar. Event titles and details are not saved.</p>
+        </div>
+
+        <!-- 顺序同 AppStore.eventCalendars：先按账户、再按日历名；Birthdays 不列出 -->
+        <div class="callist" role="radiogroup" aria-label="Calendars" data-choice-group>
+          <button class="calrow" role="radio" aria-checked="false">
+            <span class="caldot" style="background:var(--warn)"></span>
+            <span class="grow"><span>Climbing club</span><span class="cap-t">Gmail</span></span>
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="calrow" role="radio" aria-checked="true">
+            <span class="caldot" style="background:var(--accent)"></span>
+            <span class="grow"><span>Classes</span><span class="cap-t">Northeastern</span></span>
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="calrow" role="radio" aria-checked="false">
+            <span class="caldot" style="background:var(--text-secondary)"></span>
+            <span class="grow"><span>US Holidays</span><span class="cap-t">Subscribed Calendars</span></span>
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="calrow" role="radio" aria-checked="false">
+            <span class="caldot" style="background:var(--success)"></span>
+            <span class="grow"><span>Home</span><span class="cap-t">iCloud</span></span>
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="calrow" role="radio" aria-checked="false">
+            <span class="caldot" style="background:var(--text)"></span>
+            <span class="grow"><span>Personal</span><span class="cap-t">iCloud</span></span>
+            <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          </button>
+        </div>
+        <div class="spacer"></div>
+      </div>
+      <div class="homebar"><i></i></div>
+    </div>
+  </div></div>
+  <div class="cap"><span class="num">13</span><span class="en">Planning calendar</span><span class="zh">首次点「Use tomorrow's first calendar event」弹出 · 免费版单选一个日历 · 不列 Birthdays（可点击换选）</span></div>
+</section>
+
+<!-- ═══════════════════ 14 Plan tonight · from calendar ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr">
+    <div class="statusbar"><span class="tnum">9:38</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <div class="row between">
+        <div class="stack stack-1">
+          <p class="eyebrow">Wednesday, March 12</p>
+          <h2 class="h2">Plan tonight</h2>
+        </div>
+        <span class="ic-box"><svg class="ic"><use href="#i-gear"/></svg></span>
+      </div>
+      <p class="lede">When does tomorrow start?</p>
+
+      <div class="seg" role="tablist" data-choice-group data-attr="aria-selected">
+        <button role="tab" aria-selected="false"><svg class="ic sm"><use href="#i-clock"/></svg>Quick Set</button>
+        <button role="tab" aria-selected="true"><svg class="ic sm"><use href="#i-calendar"/></svg>Calendar</button>
+      </div>
+
+      <div class="card stack stack-3" style="padding:var(--sp-4) var(--sp-4) var(--sp-3)">
+        <p class="label" style="text-align:center">First commitment tomorrow</p>
+        <div class="timeset">
+          <button class="step" aria-label="Earlier by 5 minutes"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <button class="timeval" aria-haspopup="dialog" aria-label="9:15 AM, tap to open the time picker">
+            <span class="num-lg">9:15 <span class="ampm">AM</span></span>
+            <svg class="ic sm"><use href="#i-chev-d"/></svg>
+          </button>
+          <button class="step" aria-label="Later by 5 minutes"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+        <hr class="hr">
+        <div class="stack" style="gap:0">
+          <button class="btn btn-soft sm" style="width:100%"><svg class="ic sm"><use href="#i-calendar"/></svg>Use tomorrow's first calendar event</button>
+          <button class="btn btn-ghost sm calsrc" aria-label="From Classes. Change calendar"><span class="caldot" style="background:var(--accent)"></span><span>From “Classes” · <span class="accent">Change calendar</span></span></button>
+        </div>
+      </div>
+
+      <p class="cap-t" style="padding:0 var(--sp-1)">iOS asks for full calendar access. Somnia uses only event start times from one calendar you choose and does not save event titles or details.</p>
+
+      <div class="card quiet stack stack-2">
+        <div class="row between">
+          <span class="label">Suggested REST deadline</span>
+          <svg class="ic sm accent"><use href="#i-moon"/></svg>
+        </div>
+        <div class="row between" style="align-items:baseline">
+          <span class="num-lg accent">12:35 <span style="font-size:var(--fs-title)">AM</span></span>
+          <span class="cap-t">in 2h 57m</span>
+        </div>
+        <p class="cap-t">7h 30m sleep · 20m wind-down · 25m getting ready · 25m travel</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary">Review my plan<svg class="ic sm"><use href="#i-chev"/></svg></button>
+      <p class="cap-t" style="text-align:center">Calendar is optional. Quick Set always works.</p>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">14</span><span class="en">Plan tonight · From calendar</span><span class="zh">选定日历后显示来源行 · 点「Change calendar」重开 13</span></div>
+</section>
+
+<!-- ═══════════════════ 15 Access Request · cross-night reminder ═══════════════════ -->
+<section class="slot">
+  <div class="device"><div class="scr quietscreen">
+    <div class="statusbar"><span class="tnum">12:14</span><span class="sig">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.6 7a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.2 4.3v3.4a2 2 0 0 0 0-3.4Z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span></div>
+
+    <div class="body pad-lg" style="gap:var(--sp-3)">
+      <div class="row" style="gap:var(--sp-3)">
+        <span class="ic-box" style="width:36px;height:36px;cursor:pointer"><svg class="ic sm"><use href="#i-back"/></svg></span>
+        <span class="grow"></span>
+        <span class="chip"><svg class="ic sm"><use href="#i-camera"/></svg>Instagram</span>
+      </div>
+
+      <div class="stack stack-2">
+        <h2 class="h2">What's going on?</h2>
+        <p class="lede">No wrong answer. This is only for your own history.</p>
+      </div>
+
+      <div class="stack stack-2" data-choice-group>
+        <button class="opt" aria-checked="true" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          <span class="grow">Waiting on something important</span>
+        </button>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          <span class="grow">Something came up</span>
+        </button>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-check"/></svg></span>
+          <span class="grow">I just want to scroll</span>
+        </button>
+        <button class="opt" aria-checked="false" style="align-items:center">
+          <span class="tick"><svg class="ic"><use href="#i-pen"/></svg></span>
+          <span class="grow">Something else — add a note</span>
+        </button>
+      </div>
+
+      <div class="stack stack-2">
+        <span class="label">Open it for</span>
+        <div class="seg on-accent" data-choice-group data-attr="aria-selected">
+          <button aria-selected="false">5 min</button>
+          <button aria-selected="true">10 min</button>
+          <button aria-selected="false">15 min</button>
+        </div>
+      </div>
+
+      <div class="card row">
+        <svg class="ic sm" style="color:var(--text-secondary)"><use href="#i-timer"/></svg>
+        <p class="cap-t">Instagram re-locks on its own at <span class="strong">12:25 AM</span>, and these 10 minutes join tonight's access minutes.</p>
+      </div>
+
+      <!-- 前 2+ 个已结束的夜晚都用过临时访问时出现：FeedbackTone.accessStreakMessage(nights: 3) -->
+      <div class="streak" role="note">
+        <p class="streak-msg" data-tone="supportive">You’ve reached for an app 3 nights in a row. That’s worth noticing, not a reason to be hard on yourself.</p>
+        <p class="streak-msg" data-tone="direct"><b>3 nights in a row</b> with temporary access. If the deadline keeps feeling early, adjust your routine instead.</p>
+        <p class="streak-msg" data-tone="analytical">Temporary access has been requested on 3 consecutive nights. Progress shows which weekdays it clusters on.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="foot" style="padding-bottom:var(--sp-2)">
+      <button class="btn btn-primary">Continue</button>
+      <button class="btn btn-ghost">Never mind — close the app</button>
+    </div>
+    <div class="homebar"><i></i></div>
+  </div></div>
+  <div class="cap"><span class="num">15</span><span class="en">Access Request · Third night</span><span class="zh">前 2 晚都用过临时访问 → 跨夜轻提醒，文案随反馈语气变化 · 解锁流程不变</span></div>
+  <div class="cap-tones" role="group" aria-label="预览语气" data-choice-group>
+    <span class="label">预览语气</span>
+    <button class="chip pick" data-tone-pick="supportive" aria-pressed="true">Supportive</button>
+    <button class="chip pick" data-tone-pick="direct" aria-pressed="false">Direct</button>
+    <button class="chip pick" data-tone-pick="analytical" aria-pressed="false">Analytical</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* Somnia REST 原型画板 · 交互脚本（无依赖，file:// 直接可用） */
+(function () {
+  'use strict';
+
+  /* ── 1. 主题切换：切换 <html data-theme="…"> ───────────────── */
+  var themeButtons = document.querySelectorAll('[data-set-theme]');
+  function applyTheme(name) {
+    document.documentElement.setAttribute('data-theme', name);
+    themeButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.setTheme === name));
+    });
+  }
+  themeButtons.forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(b.dataset.setTheme); });
+  });
+  applyTheme('moonlit');
+
+  /* 键盘 1–4 快速切换主题 */
+  var order = ['moonlit', 'dusk', 'lavender', 'paper'];
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var i = order.indexOf(document.documentElement.getAttribute('data-theme'));
+    if (e.key >= '1' && e.key <= '4') applyTheme(order[+e.key - 1]);
+    else if (e.key === 'ArrowRight' && e.shiftKey) applyTheme(order[(i + 1) % 4]);
+    else if (e.key === 'ArrowLeft' && e.shiftKey) applyTheme(order[(i + 3) % 4]);
+  });
+
+  /* ── 2. 滑块：拖动时更新数值标签与已填充轨道 ───────────────── */
+  function fmt(mins, unit) {
+    if (unit === 'm') return mins + ' min';
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return h + 'h' + (m ? ' ' + m + 'm' : '');
+  }
+  document.querySelectorAll('[data-slider]').forEach(function (row) {
+    var input = row.querySelector('input[type="range"]');
+    var out = row.querySelector('.val');
+    var unit = row.dataset.unit || 'm';
+    function sync() {
+      var min = +input.min, max = +input.max;
+      input.style.setProperty('--fill', ((input.value - min) / (max - min) * 100) + '%');
+      out.textContent = fmt(+input.value, unit);
+    }
+    input.addEventListener('input', sync);
+    sync();
+  });
+
+  /* ── 3. 单选式分组：分段控件 / 语气卡 / 原因标签 / 时间 chip ── */
+  document.querySelectorAll('[data-choice-group]').forEach(function (group) {
+    var attr = group.dataset.attr || null;
+    var items = Array.prototype.filter.call(group.children, function (el) {
+      return el.tagName === 'BUTTON';
+    });
+    items.forEach(function (item) {
+      var a = attr || (item.hasAttribute('aria-checked') ? 'aria-checked' : 'aria-pressed');
+      item.addEventListener('click', function () {
+        items.forEach(function (o) { o.setAttribute(a, 'false'); });
+        item.setAttribute(a, 'true');
+      });
+    });
+  });
+
+  /* ── 4. 多选式：受限 App 方块、单个勾选项 ─────────────────── */
+  document.querySelectorAll('[data-toggle-group] > button, [data-toggle]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+
+  /* ── 5. 缓冲屏 15 秒读秒（与 CSS 进度环同周期） ───────────── */
+  document.querySelectorAll('[data-countdown]').forEach(function (el) {
+    var total = +el.dataset.countdown || 15;
+    var n = total;
+    setInterval(function () {
+      n = n > 0 ? n - 1 : total;
+      el.textContent = n;
+    }, 1000);
+  });
+})();
+
+</script>
+</body>
+</html>

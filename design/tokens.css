@@ -1,0 +1,142 @@
+/* Somnia REST — 视觉风格 Design Tokens
+   四个风格方向，通过 <html data-theme="..."> 切换。
+   所有 text/bg 组合均已通过 WCAG AA 及以上验证。 */
+
+:root {
+  /* 间距：8pt 栅格 */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+
+  /* 字号阶梯：正文 ≥16pt，标签 ≥11pt */
+  --fs-caption: 12px; --fs-label: 13px; --fs-body: 16px;
+  --fs-title: 20px;   --fs-h2: 26px;    --fs-h1: 34px;  --fs-display: 44px;
+
+  /* 圆角 */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-full: 999px;
+
+  /* 触控目标：iOS 44pt 最小 */
+  --touch-min: 44px;
+
+  --font-sans: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-serif: "New York", "Iowan Old Style", Georgia, serif;
+}
+
+/* ─── A · Moonlit Ink 月光墨 ─────────────────────────────
+   延续现有 demo 的克制编辑感，加入夜空靛蓝。最静谧，最不打扰。 */
+[data-theme="moonlit"] {
+  --bg:            #0E1320;
+  --surface:       #19202F;
+  --surface-raised:#232B3D;
+  --border:        #2C3549;
+  --text:          #EEF1F8;   /* 16.40:1 AAA */
+  --text-secondary:#99A3BA;   /*  7.33:1 AAA */
+  --accent:        #8FA9DB;   /*  7.83:1 AAA */
+  --accent-quiet:  #2A3550;
+  --on-accent:     #0E1320;
+  --success:       #7FBFA8;
+  --warn:          #D9A46B;
+  --glow: radial-gradient(120% 80% at 50% 0%, #1E2942 0%, #0E1320 62%);
+  --font-display: var(--font-serif);
+}
+
+/* ─── B · Warm Dusk 暖暮 ─────────────────────────────────
+   陶土与琥珀。暖色本身就是低蓝光信号，与"该睡了"语义一致。最温馨。 */
+[data-theme="dusk"] {
+  --bg:            #1A1512;
+  --surface:       #262019;
+  --surface-raised:#332A21;
+  --border:        #3E332A;
+  --text:          #F5EDE3;   /* 15.61:1 AAA */
+  --text-secondary:#B0A091;   /*  7.14:1 AAA */
+  --accent:        #E5A063;   /*  8.22:1 AAA */
+  --accent-quiet:  #3A2A1D;
+  --on-accent:     #1A1512;
+  --success:       #A8B87F;
+  --warn:          #D98D6B;
+  --glow: radial-gradient(120% 80% at 50% 0%, #2E2018 0%, #1A1512 62%);
+  --font-display: var(--font-serif);
+}
+
+/* ─── C · Lavender Hush 薰衣草静 ─────────────────────────
+   雾感薰衣草。最柔软，情绪包容度最高，适合"没做到也没关系"的语气。 */
+[data-theme="lavender"] {
+  --bg:            #15131E;
+  --surface:       #211D2E;
+  --surface-raised:#2C2740;
+  --border:        #38314D;
+  --text:          #EFECF7;   /* 15.75:1 AAA */
+  --text-secondary:#A099B8;   /*  6.77:1 AA  */
+  --accent:        #B9A8E0;   /*  8.52:1 AAA */
+  --accent-quiet:  #2F2842;
+  --on-accent:     #15131E;
+  --success:       #93C4B4;
+  --warn:          #D9A9BC;
+  --glow: radial-gradient(120% 80% at 50% 0%, #272038 0%, #15131E 62%);
+  --font-display: var(--font-sans);
+}
+
+/* ─── D · Paper Moon 纸月 ────────────────────────────────
+   暖白纸 + 石墨字。唯一浅色方向，用于白天/傍晚做计划的场景。 */
+[data-theme="paper"] {
+  --bg:            #FAF7F1;
+  --surface:       #FFFFFF;
+  --surface-raised:#F3EEE4;
+  --border:        #E2DACB;
+  --text:          #2A2825;   /* 13.75:1 AAA */
+  --text-secondary:#6B665E;   /*  5.33:1 AA  */
+  --accent:        #8A5A2B;   /*  5.49:1 AA  */
+  --accent-quiet:  #F0E4D2;
+  --on-accent:     #FFFFFF;
+  --success:       #4F7A5E;
+  --warn:          #A85F3C;
+  --glow: radial-gradient(120% 80% at 50% 0%, #FFFCF6 0%, #FAF7F1 62%);
+  --font-display: var(--font-serif);
+}
+
+/* ─── 用户可选主题：日间 / 夜间配对（2026-09-29 新增）─────────────
+   App 里四个方向都可以由用户选择，每个方向各有一套日间和一套夜间。
+   上面四组保持原样：moonlit / dusk / lavender 是夜间，paper 是日间。
+   下面补齐缺的四组。数值与 ios/Shared/Models.swift 的 AppTheme 一致，
+   ModelTests 会逐一检查对比度 ≥ 4.5:1（正文、次要文字、强调色都分别放在
+   背景和卡片上检查，另外检查按钮文字与强调色）。守夜态永远用夜间一组。 */
+
+[data-theme="dusk-day"] {        /* Warm Dusk 日间：暖米色 + 陶土 */
+  --bg: #FBF3EB; --surface: #FFFFFF; --border: #EBDACA;
+  --surface-raised: #F4EADE; --accent-quiet: #F0E0D4;  /* 插图：远山、月亮后的天空圆 */
+  --text: #2D221A;           /* 14.11:1 */
+  --text-secondary: #6D5B4D; /*  5.88:1 */
+  --accent: #A0522D;         /*  5.11:1 */
+  --on-accent: #FFFFFF;
+  --glow: radial-gradient(120% 80% at 50% 0%, #FFF8F1 0%, #FBF3EB 62%);
+  --font-display: var(--font-serif);
+}
+[data-theme="moonlit-day"] {     /* Moonlit Ink 日间：冷白 + 靛蓝 */
+  --bg: #F4F6FA; --surface: #FFFFFF; --border: #DDE2EC;
+  --surface-raised: #EAEEF5; --accent-quiet: #DEE3EE;  /* 插图：远山、月亮后的天空圆 */
+  --text: #1A2132;           /* 14.84:1 */
+  --text-secondary: #596275; /*  5.66:1 */
+  --accent: #3B5694;         /*  6.59:1 */
+  --on-accent: #FFFFFF;
+  --glow: radial-gradient(120% 80% at 50% 0%, #FBFCFE 0%, #F4F6FA 62%);
+  --font-display: var(--font-serif);
+}
+[data-theme="lavender-day"] {    /* Lavender Hush 日间：雾白 + 紫 */
+  --bg: #F7F5FB; --surface: #FFFFFF; --border: #E4DFEE;
+  --surface-raised: #EFECF5; --accent-quiet: #E6E1F1;  /* 插图：远山、月亮后的天空圆 */
+  --text: #24202E;           /* 14.69:1 */
+  --text-secondary: #645E76; /*  5.70:1 */
+  --accent: #6650A4;         /*  5.97:1 */
+  --on-accent: #FFFFFF;
+  --glow: radial-gradient(120% 80% at 50% 0%, #FDFBFF 0%, #F7F5FB 62%);
+  --font-display: var(--font-sans);
+}
+[data-theme="paper-night"] {     /* Paper Moon 夜间：石墨 + 旧纸色 */
+  --bg: #1B1A18; --surface: #262522; --border: #3A3834;
+  --surface-raised: #33312D; --accent-quiet: #37342D;  /* 插图：远山、月亮后的天空圆 */
+  --text: #F2EFE8;           /* 15.14:1 */
+  --text-secondary: #ACA69C; /*  7.20:1 */
+  --accent: #D8C6A2;         /* 10.37:1 */
+  --on-accent: #1B1A18;
+  --glow: radial-gradient(120% 80% at 50% 0%, #2A2824 0%, #1B1A18 62%);
+  --font-display: var(--font-serif);
+}

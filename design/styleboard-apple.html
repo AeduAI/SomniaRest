@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somnia REST · Apple Design System 四方向</title>
+<style>
+/* ↓ 内联自 design/tokens-apple.css（保持同步）↓ */
+/* Somnia REST — Apple Design System 方向 Design Tokens
+   基于 apple-design-system skill（getdesign.md/apple）的 8 条硬规则。
+   与 tokens.css 的区别：这里遵守 Apple 的 token 语义命名、
+   400/600/700 权重阶梯、pill CTA、无阴影、1px hairline、连续圆角。
+
+   通过 <html data-theme="apple-*"> 切换。全部通过 WCAG AA 及以上。 */
+
+:root {
+  /* Apple 间距标尺 */
+  --a-xxs: 2px;  --a-xs: 4px;   --a-sm: 8px;   --a-md: 12px;
+  --a-base: 16px; --a-lg: 20px; --a-xl: 24px;  --a-xxl: 32px;
+  --a-xxxl: 48px; --a-huge: 64px;
+
+  /* Apple 圆角语法：不得使用中间值 */
+  --a-r-sm: 6px;   /* 行内 / 紧凑 */
+  --a-r-md: 10px;  /* 小磁贴 */
+  --a-r-lg: 14px;  /* 卡片 / 对话框 / 操作表 */
+  --a-r-xl: 20px;  /* 大面 */
+  --a-r-pill: 999px; /* 任何"这是一个动作"的元素 */
+
+  /* Apple 字号阶梯：正文 17px，不是 16px */
+  --a-fs-title1: 56px; --a-fs-title2: 40px; --a-fs-title3: 28px;
+  --a-fs-headline: 20px; --a-fs-body: 17px; --a-fs-callout: 15px;
+  --a-fs-caption: 13px; --a-fs-micro: 11px;
+
+  /* 权重阶梯：只有这三个，500 是禁用的 */
+  --a-w-regular: 400; --a-w-semibold: 600; --a-w-bold: 700;
+
+  --a-gutter: 24px;        /* 内容永不贴边 */
+  --a-font: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+/* ─── E · Cupertino Night ────────────────────────────────
+   严格遵守全部 8 条，包括「唯一 accent 是 Action Blue」。
+   深色面上按规范使用 primaryOnDark #2997ff。
+   这是「如果 Apple 自己做这个 App」最字面的答案。 */
+[data-theme="apple-cupertino"] {
+  --bg:            #1D1D1F;  /* ink 作底 */
+  --surface:       #272729;  /* surfaceTile1 */
+  --surface-raised:#2A2A2C;  /* surfaceTile2 */
+  --hairline:      #38383A;
+  --text:          #FFFFFF;  /* onDark        16.83:1 AAA */
+  --text-secondary:#CCCCCC;  /* bodyMuted     10.48:1 AAA */
+  --accent:        #2997FF;  /* primaryOnDark  5.58:1 AA  */
+  --on-accent:     #FFFFFF;
+  --scrim:         rgba(0,0,0,.45);
+  --success:       #34C759;  /* 仅用于状态 */
+  --danger:        #FF3B30;  /* 仅用于状态 */
+}
+
+/* ─── F · Parchment Rest ─────────────────────────────────
+   Apple 的 canvasParchment (#f5f5f7) 调暖成羊皮纸。
+   浅色，只用于白天/傍晚的规划态。 */
+[data-theme="apple-parchment"] {
+  --bg:            #F5F3EF;  /* 暖化的 parchment */
+  --surface:       #FFFFFF;  /* canvas */
+  --surface-raised:#EDE9E1;
+  --hairline:      #E0DCD4;
+  --text:          #1D1D1F;  /* ink           15.19:1 AAA */
+  --text-secondary:#6E6A64;  /*                4.85:1 AA  */
+  --accent:        #A8571E;  /* 单一暖 accent  4.68:1 AA  */
+  --on-accent:     #FFFFFF;
+  --scrim:         rgba(0,0,0,.45);
+  --success:       #248A3D;
+  --danger:        #D70015;
+}
+
+/* ─── G · Graphite Amber ─────────────────────────────────
+   完整保留 Apple 的中性石墨表面节奏（surfaceTile 三级微差），
+   只把唯一 accent 从 Action Blue 换成琥珀。
+   改动面最小，睡眠场景语义最正确。 */
+[data-theme="apple-graphite"] {
+  --bg:            #1C1C1E;
+  --surface:       #272729;  /* surfaceTile1 原值 */
+  --surface-raised:#2A2A2C;  /* surfaceTile2 原值 */
+  --hairline:      #3A3A3C;
+  --text:          #FFFFFF;  /*               17.01:1 AAA */
+  --text-secondary:#C7C7CC;  /*               10.10:1 AAA */
+  --accent:        #F0A23C;  /* 唯一 accent    8.05:1 AAA */
+  --on-accent:     #1C1C1E;
+  --scrim:         rgba(0,0,0,.45);
+  --success:       #34C759;
+  --danger:        #FF3B30;
+}
+
+/* ─── H · Midnight Glass ─────────────────────────────────
+   真黑 #000 + 半透明玻璃层（visionOS / Liquid Glass 方向）。
+   OLED 上真黑不点亮像素，是深夜物理意义上最暗的选择。
+   accent 用极低饱和月白，不引入任何色相。 */
+[data-theme="apple-midnight"] {
+  --bg:            #000000;  /* surfaceBlack */
+  --surface:       rgba(255,255,255,.06);
+  --surface-raised:rgba(255,255,255,.10);
+  --hairline:      rgba(255,255,255,.14);
+  --text:          #FFFFFF;  /*               21.00:1 AAA */
+  --text-secondary:#A0A0A5;  /*                8.07:1 AAA */
+  --accent:        #C9CEDB;  /* 月白           13.33:1 AAA */
+  --on-accent:     #000000;
+  --scrim:         rgba(0,0,0,.60);
+  --success:       #30D158;
+  --danger:        #FF453A;
+}
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #E8E6E1;
+  font-family: -apple-system, "SF Pro Text", "PingFang SC", system-ui, sans-serif;
+  color: #1D1D1F;
+  padding: 40px 24px 80px;
+  -webkit-font-smoothing: antialiased;
+}
+.page-head { max-width: 1500px; margin: 0 auto 34px; }
+.page-head h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.022em; }
+.page-head p { font-size: 15px; color: #6E6A64; margin-top: 8px; max-width: 780px; line-height: 1.6; }
+.legend { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; font-size: 12px; color: #6E6A64; }
+.legend span { background: #FAF9F6; border: 1px solid #E0DCD4; border-radius: 999px; padding: 5px 12px; }
+
+.callout {
+  max-width: 1500px; margin: 0 auto 30px;
+  background: #FFF8EE; border: 1px solid #E8D5B8; border-radius: 14px;
+  padding: 18px 20px; font-size: 14px; line-height: 1.7; color: #5A4632;
+}
+.callout b { font-weight: 600; color: #3D2F1F; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(318px, 1fr));
+  gap: 28px; max-width: 1500px; margin: 0 auto; align-items: start;
+}
+.col { background: #FAF9F6; border: 1px solid #E0DCD4; border-radius: 20px; padding: 22px; }
+.col-head { margin-bottom: 16px; }
+.tag { display:block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #8A857C; margin-bottom: 8px; }
+.col-head h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+.col-head h2 em { font-style: normal; color: #8A857C; font-weight: 400; font-size: 15px; margin-left: 8px; }
+.col-head .desc { font-size: 13.5px; color: #6E6A64; line-height: 1.6; margin-top: 8px; }
+.rulechip {
+  display:inline-block; margin-top: 10px; font-size: 11.5px; font-weight: 600;
+  background:#EFEDE8; border:1px solid #E0DCD4; border-radius:999px; padding:4px 11px; color:#55514A;
+}
+
+.swatches { display:flex; gap:6px; margin:16px 0 32px; }
+.sw { flex:1; height:40px; border-radius:7px; border:1px solid rgba(0,0,0,.08); position:relative; }
+.sw::after { content: attr(data-n); position:absolute; bottom:-16px; left:0; font-size:9px; color:#8A857C; }
+
+/* ── 手机（严格按 Apple token 渲染）───────── */
+.phone {
+  width:100%; max-width:300px; margin:0 auto;
+  border-radius:34px; overflow:hidden; background: var(--bg);
+  border:8px solid #1C1B19;
+  color: var(--text); font-family: var(--a-font);
+}
+.screen { min-height:540px; display:flex; flex-direction:column; background: var(--bg); }
+.statusbar {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:11px 20px 4px; font-size:12px; font-weight:600; color:var(--text);
+}
+.statusbar .icons { display:flex; gap:4px; align-items:center; opacity:.9; }
+/* gutter：内容永不贴边 */
+.body { padding: 18px var(--a-gutter) 22px; flex:1; display:flex; flex-direction:column; }
+
+.eyebrow { font-size: var(--a-fs-micro); font-weight: var(--a-w-semibold);
+  letter-spacing:.12em; text-transform:uppercase; color:var(--text-secondary); margin-bottom:10px; }
+/* 大标题：700 + 收紧字距 */
+.h1 { font-size:32px; font-weight:var(--a-w-bold); letter-spacing:-0.028em; line-height:1.12; }
+/* 正文：17px / 400（Apple 的阅读节奏，不是 16） */
+.sub { font-size:var(--a-fs-body); font-weight:var(--a-w-regular); color:var(--text-secondary);
+  line-height:1.47; margin-top:10px; }
+
+/* 卡片：无阴影，靠 surface 色变 + 1px hairline */
+.card { background:var(--surface); border:1px solid var(--hairline);
+  border-radius:var(--a-r-lg); padding:var(--a-lg); margin-top:var(--a-xl); }
+.card .lbl { font-size:var(--a-fs-caption); font-weight:var(--a-w-semibold); color:var(--text-secondary); }
+.card .big { font-size:var(--a-fs-title2); font-weight:var(--a-w-bold);
+  letter-spacing:-0.03em; margin-top:6px; line-height:1; }
+.card .meta { font-size:var(--a-fs-caption); font-weight:var(--a-w-regular);
+  color:var(--text-secondary); margin-top:10px; }
+
+/* 分组列表：内部用 hairline 分隔，不是独立卡片 */
+.listgroup { background:var(--surface); border:1px solid var(--hairline);
+  border-radius:var(--a-r-lg); margin-top:var(--a-md); overflow:hidden; }
+.lrow { display:flex; justify-content:space-between; align-items:center;
+  padding:13px var(--a-base); min-height:44px; }
+.lrow + .lrow { border-top:1px solid var(--hairline); }
+.lrow .k { font-size:var(--a-fs-callout); font-weight:var(--a-w-regular); }
+.lrow .v { font-size:var(--a-fs-callout); font-weight:var(--a-w-semibold); color:var(--text-secondary); }
+
+.spacer { flex:1; min-height:20px; }
+
+/* CTA：pill 是「这是一个动作」的信号；无阴影 */
+.btn {
+  display:flex; align-items:center; justify-content:center;
+  min-height:48px; border-radius:var(--a-r-pill);
+  background:var(--accent); color:var(--on-accent);
+  font-size:var(--a-fs-body); font-weight:var(--a-w-semibold); letter-spacing:-0.01em;
+}
+.btn.plain { background:transparent; color:var(--accent);
+  font-weight:var(--a-w-semibold); min-height:44px; margin-top:var(--a-xs); font-size:var(--a-fs-callout); }
+
+.shield { margin-top:18px; }
+.shield-label { font-size:11px; color:#8A857C; letter-spacing:.09em; text-transform:uppercase; margin-bottom:9px; }
+.shield-screen {
+  background:var(--bg); border-radius:var(--a-r-xl); padding:28px var(--a-gutter);
+  border:1px solid var(--hairline); text-align:center; color:var(--text); font-family:var(--a-font);
+}
+.shield-screen .moon { color:var(--accent); margin-bottom:14px; }
+.shield-screen .t { font-size:var(--a-fs-headline); font-weight:var(--a-w-bold); letter-spacing:-0.02em; }
+.shield-screen .d { font-size:var(--a-fs-callout); font-weight:var(--a-w-regular);
+  color:var(--text-secondary); margin-top:8px; line-height:1.5; }
+.shield-screen .btn { margin-top:20px; }
+
+.rate { margin-top:22px; border-top:1px solid #E4E0D7; padding-top:16px; }
+.rate-row { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
+.rate-row .rk { font-size:12px; color:#6E6A64; width:52px; flex-shrink:0; }
+.dots { display:flex; gap:4px; }
+.dot { width:8px; height:8px; border-radius:50%; background:#DBD6CC; }
+.dot.on { background:#4A463F; }
+.note { font-size:12.5px; line-height:1.65; color:#55514A; margin-top:12px; }
+.note b { font-weight:600; color:#1D1D1F; }
+.note.risk { color:#8A5A2B; }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>Somnia REST · Apple Design System 四方向</h1>
+  <p>用 apple-design-system skill（源自 getdesign.md/apple）的规范重做四版。与前四版的区别不只是配色：这四版严格遵守 Apple 的结构语法——正文 17px、权重只用 400/600/700、CTA 一律 pill、卡片零阴影、分隔线 1px hairline、层级靠 surface 色变而非投影、内容不贴边（24px gutter）。</p>
+  <div class="legend">
+    <span>Token 源文件：design/tokens-apple.css</span>
+    <span>对照组：design/styleboard.html（前四版）</span>
+    <span>设备框 iPhone 15 Pro 等比缩放</span>
+  </div>
+</div>
+
+<div class="callout">
+  <b>先说一个这套 skill 自己解决不了的冲突。</b>Apple 规范第 1 条是「唯一 accent 永远是 Action Blue #0066cc」，但蓝光正是睡前最不该出现的色相——它抑制褪黑素，而这个 App 的全部主张就是帮用户入睡。规范是为通用产品写的，没有考虑深夜场景。<br>
+  我的处理：四版都完整保留 Apple 的<b>结构语法</b>（权重阶梯、pill、hairline、无阴影、surface 分层），但在 accent 上分成两派——E 严格守蓝，F/G/H 各自换成一个单一暖色或无彩色。<b>换色相不等于破坏系统</b>：单 accent 的结构没变，变的只是那一个色值。数据上也支持这么做：Action Blue 在深色底上只有 5.58:1（勉强过 AA），而琥珀是 8.05:1（AAA）。
+</div>
+
+<div class="grid">
+
+  <div class="col" data-theme="apple-cupertino">
+    <div class="col-head">
+      <div class="tag">方向 E · data-theme="apple-cupertino"</div>
+      <h2>Cupertino Night<em>库比蒂诺之夜</em></h2>
+      <div class="desc">严格遵守全部 8 条规则，包括「唯一 accent 是 Action Blue」。这是「如果 Apple 自己做这个 App」最字面的答案。</div>
+      <div class="rulechip">Apple 规则符合度：8 / 8 条全部遵守</div>
+    </div>
+    <div class="swatches"><div class="sw" style="background:#1D1D1F" data-n="bg"></div><div class="sw" style="background:#272729" data-n="tile1"></div><div class="sw" style="background:#38383A" data-n="hairline"></div><div class="sw" style="background:#2997FF" data-n="accent"></div><div class="sw" style="background:#FFFFFF" data-n="onDark"></div></div>
+
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>22:14</span><span class="icons"><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="1"/><rect x="4" y="5" width="2.5" height="6" rx="1"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="1"/><rect x="12" y="0" width="2.5" height="11" rx="1"/></svg><svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="12" height="7" rx="2"/><path d="M15 4.5v2"/></svg></span></div>
+      <div class="body">
+        <div class="eyebrow">Wednesday, 9 Sept</div>
+        <div class="h1">Tonight, planned.</div>
+        <div class="sub">One less thing to decide at the end of the day.</div>
+        <div class="card">
+          <div class="lbl">Your REST deadline</div>
+          <div class="big">11:50 pm</div>
+          <div class="meta">Wed, 9 Sept · 20 min wind-down</div>
+        </div>
+        <div class="listgroup">
+          <div class="lrow"><span class="k">First commitment</span><span class="v">8:30 am</span></div>
+          <div class="lrow"><span class="k">Wake up</span><span class="v">7:40 am</span></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="btn">Begin REST Mode now</div>
+        <div class="btn plain">Adjust tonight's plan</div>
+      </div>
+    </div></div>
+
+    <div class="shield">
+      <div class="shield-label">Shield 拦截屏</div>
+      <div class="shield-screen">
+        <div class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg></div>
+        <div class="t">This can wait until morning.</div>
+        <div class="d">You set 11:50 pm for yourself tonight.</div>
+        <div class="btn">Close app</div>
+        <div class="btn plain">I need this right now</div>
+      </div>
+    </div>
+
+    <div class="rate">
+      <div class="rate-row"><span class="rk">静谧</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></div>
+      <div class="rate-row"><span class="rk">温馨</span><span class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span></div>
+      <div class="note"><b>适合：</b>需要向评委或投资人证明"我们完全按 Apple HIG 来"的场合。系统感最强，最不会出错。</div>
+      <div class="note risk"><b>风险：</b>Action Blue 是全八个方向里对比度最低的 accent（5.58:1，勉强过 AA）。更根本的问题：蓝光正是睡前最不该出现的色相，用它做深夜主按钮，配色和产品主张在打架。</div>
+    </div>
+  </div>
+  <div class="col" data-theme="apple-parchment">
+    <div class="col-head">
+      <div class="tag">方向 F · data-theme="apple-parchment"</div>
+      <h2>Parchment Rest<em>羊皮纸</em></h2>
+      <div class="desc">把 Apple 的招牌灰白 canvasParchment (#f5f5f7) 调暖成羊皮纸。浅色，只服务白天/傍晚的规划态。</div>
+      <div class="rulechip">Apple 规则符合度：7 / 8（accent 非 Action Blue）</div>
+    </div>
+    <div class="swatches"><div class="sw" style="background:#F5F3EF" data-n="parchment"></div><div class="sw" style="background:#FFFFFF" data-n="canvas"></div><div class="sw" style="background:#E0DCD4" data-n="hairline"></div><div class="sw" style="background:#A8571E" data-n="accent"></div><div class="sw" style="background:#1D1D1F" data-n="ink"></div></div>
+
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>18:02</span><span class="icons"><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="1"/><rect x="4" y="5" width="2.5" height="6" rx="1"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="1"/><rect x="12" y="0" width="2.5" height="11" rx="1"/></svg><svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="12" height="7" rx="2"/><path d="M15 4.5v2"/></svg></span></div>
+      <div class="body">
+        <div class="eyebrow">Wednesday, 9 Sept</div>
+        <div class="h1">Tonight, planned.</div>
+        <div class="sub">One less thing to decide at the end of the day.</div>
+        <div class="card">
+          <div class="lbl">Your REST deadline</div>
+          <div class="big">11:50 pm</div>
+          <div class="meta">Wed, 9 Sept · 20 min wind-down</div>
+        </div>
+        <div class="listgroup">
+          <div class="lrow"><span class="k">First commitment</span><span class="v">8:30 am</span></div>
+          <div class="lrow"><span class="k">Wake up</span><span class="v">7:40 am</span></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="btn">Begin REST Mode now</div>
+        <div class="btn plain">Adjust tonight's plan</div>
+      </div>
+    </div></div>
+
+    <div class="shield">
+      <div class="shield-label">Shield 拦截屏</div>
+      <div class="shield-screen">
+        <div class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg></div>
+        <div class="t">This can wait until morning.</div>
+        <div class="d">You set 11:50 pm for yourself tonight.</div>
+        <div class="btn">Close app</div>
+        <div class="btn plain">I need this right now</div>
+      </div>
+    </div>
+
+    <div class="rate">
+      <div class="rate-row"><span class="rk">静谧</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></span></div>
+      <div class="rate-row"><span class="rk">温馨</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></div>
+      <div class="note"><b>适合：</b>和 G 组一套双模主题：白天规划用这版，入夜切 G。两版共享暖色底调，切换无割裂。</div>
+      <div class="note risk"><b>风险：</b>不能单独使用。深夜的 Shield 拦截屏若用浅色，等于往暗适应的眼睛上糊一屏白光。</div>
+    </div>
+  </div>
+  <div class="col" data-theme="apple-graphite">
+    <div class="col-head">
+      <div class="tag">方向 G · data-theme="apple-graphite"</div>
+      <h2>Graphite Amber<em>石墨琥珀</em></h2>
+      <div class="desc">完整保留 Apple 的中性石墨表面节奏（surfaceTile 三级微差原值不动），只把唯一 accent 从 Action Blue 换成琥珀。</div>
+      <div class="rulechip">Apple 规则符合度：7 / 8（accent 非 Action Blue）</div>
+    </div>
+    <div class="swatches"><div class="sw" style="background:#1C1C1E" data-n="bg"></div><div class="sw" style="background:#272729" data-n="tile1"></div><div class="sw" style="background:#3A3A3C" data-n="hairline"></div><div class="sw" style="background:#F0A23C" data-n="accent"></div><div class="sw" style="background:#FFFFFF" data-n="onDark"></div></div>
+
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>22:14</span><span class="icons"><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="1"/><rect x="4" y="5" width="2.5" height="6" rx="1"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="1"/><rect x="12" y="0" width="2.5" height="11" rx="1"/></svg><svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="12" height="7" rx="2"/><path d="M15 4.5v2"/></svg></span></div>
+      <div class="body">
+        <div class="eyebrow">Wednesday, 9 Sept</div>
+        <div class="h1">Tonight, planned.</div>
+        <div class="sub">One less thing to decide at the end of the day.</div>
+        <div class="card">
+          <div class="lbl">Your REST deadline</div>
+          <div class="big">11:50 pm</div>
+          <div class="meta">Wed, 9 Sept · 20 min wind-down</div>
+        </div>
+        <div class="listgroup">
+          <div class="lrow"><span class="k">First commitment</span><span class="v">8:30 am</span></div>
+          <div class="lrow"><span class="k">Wake up</span><span class="v">7:40 am</span></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="btn">Begin REST Mode now</div>
+        <div class="btn plain">Adjust tonight's plan</div>
+      </div>
+    </div></div>
+
+    <div class="shield">
+      <div class="shield-label">Shield 拦截屏</div>
+      <div class="shield-screen">
+        <div class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg></div>
+        <div class="t">This can wait until morning.</div>
+        <div class="d">You set 11:50 pm for yourself tonight.</div>
+        <div class="btn">Close app</div>
+        <div class="btn plain">I need this right now</div>
+      </div>
+    </div>
+
+    <div class="rate">
+      <div class="rate-row"><span class="rk">静谧</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></div>
+      <div class="rate-row"><span class="rk">温馨</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></div>
+      <div class="note"><b>适合：</b>这四版里我推荐这一版。它对 Apple 系统的改动面最小（只动了一个色值），却解决了蓝光与睡眠语义冲突的核心问题，accent 对比度还从 5.58 提到 8.05（AAA）。</div>
+      <div class="note risk"><b>风险：</b>严格意义上违反了第 1 条。要向设计评审解释清楚：这不是"加了第二个品牌色"，而是"把唯一的那个换了个色相"，系统的单 accent 结构没变。</div>
+    </div>
+  </div>
+  <div class="col" data-theme="apple-midnight">
+    <div class="col-head">
+      <div class="tag">方向 H · data-theme="apple-midnight"</div>
+      <h2>Midnight Glass<em>午夜玻璃</em></h2>
+      <div class="desc">真黑 #000 打底 + 半透明玻璃层，对应 Apple 近年 Liquid Glass / visionOS 的方向。accent 用极低饱和月白，不引入任何色相。</div>
+      <div class="rulechip">Apple 规则符合度：7 / 8（玻璃层不在原始规范内）</div>
+    </div>
+    <div class="swatches"><div class="sw" style="background:#000000" data-n="black"></div><div class="sw" style="background:#0F0F0F" data-n="glass 6%"></div><div class="sw" style="background:#242424" data-n="hairline"></div><div class="sw" style="background:#C9CEDB" data-n="accent"></div><div class="sw" style="background:#FFFFFF" data-n="onDark"></div></div>
+
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>22:14</span><span class="icons"><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="1"/><rect x="4" y="5" width="2.5" height="6" rx="1"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="1"/><rect x="12" y="0" width="2.5" height="11" rx="1"/></svg><svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="12" height="7" rx="2"/><path d="M15 4.5v2"/></svg></span></div>
+      <div class="body">
+        <div class="eyebrow">Wednesday, 9 Sept</div>
+        <div class="h1">Tonight, planned.</div>
+        <div class="sub">One less thing to decide at the end of the day.</div>
+        <div class="card">
+          <div class="lbl">Your REST deadline</div>
+          <div class="big">11:50 pm</div>
+          <div class="meta">Wed, 9 Sept · 20 min wind-down</div>
+        </div>
+        <div class="listgroup">
+          <div class="lrow"><span class="k">First commitment</span><span class="v">8:30 am</span></div>
+          <div class="lrow"><span class="k">Wake up</span><span class="v">7:40 am</span></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="btn">Begin REST Mode now</div>
+        <div class="btn plain">Adjust tonight's plan</div>
+      </div>
+    </div></div>
+
+    <div class="shield">
+      <div class="shield-label">Shield 拦截屏</div>
+      <div class="shield-screen">
+        <div class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg></div>
+        <div class="t">This can wait until morning.</div>
+        <div class="d">You set 11:50 pm for yourself tonight.</div>
+        <div class="btn">Close app</div>
+        <div class="btn plain">I need this right now</div>
+      </div>
+    </div>
+
+    <div class="rate">
+      <div class="rate-row"><span class="rk">静谧</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></div>
+      <div class="rate-row"><span class="rk">温馨</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span></div>
+      <div class="note"><b>适合：</b>OLED 上真黑不点亮像素，是深夜物理意义上最暗、最省电的一版。月白 accent 完全不含蓝光刺激，对比度 13.33:1。</div>
+      <div class="note risk"><b>风险：</b>无色相 accent 意味着品牌辨识度几乎为零，App 图标和营销素材要另想办法。半透明玻璃在低端机上有性能开销，且原始 Apple 规范里没有这一层。</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

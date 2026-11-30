@@ -1,0 +1,102 @@
+/* Somnia REST — Apple Design System 方向 Design Tokens
+   基于 apple-design-system skill（getdesign.md/apple）的 8 条硬规则。
+   与 tokens.css 的区别：这里遵守 Apple 的 token 语义命名、
+   400/600/700 权重阶梯、pill CTA、无阴影、1px hairline、连续圆角。
+
+   通过 <html data-theme="apple-*"> 切换。全部通过 WCAG AA 及以上。 */
+
+:root {
+  /* Apple 间距标尺 */
+  --a-xxs: 2px;  --a-xs: 4px;   --a-sm: 8px;   --a-md: 12px;
+  --a-base: 16px; --a-lg: 20px; --a-xl: 24px;  --a-xxl: 32px;
+  --a-xxxl: 48px; --a-huge: 64px;
+
+  /* Apple 圆角语法：不得使用中间值 */
+  --a-r-sm: 6px;   /* 行内 / 紧凑 */
+  --a-r-md: 10px;  /* 小磁贴 */
+  --a-r-lg: 14px;  /* 卡片 / 对话框 / 操作表 */
+  --a-r-xl: 20px;  /* 大面 */
+  --a-r-pill: 999px; /* 任何"这是一个动作"的元素 */
+
+  /* Apple 字号阶梯：正文 17px，不是 16px */
+  --a-fs-title1: 56px; --a-fs-title2: 40px; --a-fs-title3: 28px;
+  --a-fs-headline: 20px; --a-fs-body: 17px; --a-fs-callout: 15px;
+  --a-fs-caption: 13px; --a-fs-micro: 11px;
+
+  /* 权重阶梯：只有这三个，500 是禁用的 */
+  --a-w-regular: 400; --a-w-semibold: 600; --a-w-bold: 700;
+
+  --a-gutter: 24px;        /* 内容永不贴边 */
+  --a-font: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+/* ─── E · Cupertino Night ────────────────────────────────
+   严格遵守全部 8 条，包括「唯一 accent 是 Action Blue」。
+   深色面上按规范使用 primaryOnDark #2997ff。
+   这是「如果 Apple 自己做这个 App」最字面的答案。 */
+[data-theme="apple-cupertino"] {
+  --bg:            #1D1D1F;  /* ink 作底 */
+  --surface:       #272729;  /* surfaceTile1 */
+  --surface-raised:#2A2A2C;  /* surfaceTile2 */
+  --hairline:      #38383A;
+  --text:          #FFFFFF;  /* onDark        16.83:1 AAA */
+  --text-secondary:#CCCCCC;  /* bodyMuted     10.48:1 AAA */
+  --accent:        #2997FF;  /* primaryOnDark  5.58:1 AA  */
+  --on-accent:     #FFFFFF;
+  --scrim:         rgba(0,0,0,.45);
+  --success:       #34C759;  /* 仅用于状态 */
+  --danger:        #FF3B30;  /* 仅用于状态 */
+}
+
+/* ─── F · Parchment Rest ─────────────────────────────────
+   Apple 的 canvasParchment (#f5f5f7) 调暖成羊皮纸。
+   浅色，只用于白天/傍晚的规划态。 */
+[data-theme="apple-parchment"] {
+  --bg:            #F5F3EF;  /* 暖化的 parchment */
+  --surface:       #FFFFFF;  /* canvas */
+  --surface-raised:#EDE9E1;
+  --hairline:      #E0DCD4;
+  --text:          #1D1D1F;  /* ink           15.19:1 AAA */
+  --text-secondary:#6E6A64;  /*                4.85:1 AA  */
+  --accent:        #A8571E;  /* 单一暖 accent  4.68:1 AA  */
+  --on-accent:     #FFFFFF;
+  --scrim:         rgba(0,0,0,.45);
+  --success:       #248A3D;
+  --danger:        #D70015;
+}
+
+/* ─── G · Graphite Amber ─────────────────────────────────
+   完整保留 Apple 的中性石墨表面节奏（surfaceTile 三级微差），
+   只把唯一 accent 从 Action Blue 换成琥珀。
+   改动面最小，睡眠场景语义最正确。 */
+[data-theme="apple-graphite"] {
+  --bg:            #1C1C1E;
+  --surface:       #272729;  /* surfaceTile1 原值 */
+  --surface-raised:#2A2A2C;  /* surfaceTile2 原值 */
+  --hairline:      #3A3A3C;
+  --text:          #FFFFFF;  /*               17.01:1 AAA */
+  --text-secondary:#C7C7CC;  /*               10.10:1 AAA */
+  --accent:        #F0A23C;  /* 唯一 accent    8.05:1 AAA */
+  --on-accent:     #1C1C1E;
+  --scrim:         rgba(0,0,0,.45);
+  --success:       #34C759;
+  --danger:        #FF3B30;
+}
+
+/* ─── H · Midnight Glass ─────────────────────────────────
+   真黑 #000 + 半透明玻璃层（visionOS / Liquid Glass 方向）。
+   OLED 上真黑不点亮像素，是深夜物理意义上最暗的选择。
+   accent 用极低饱和月白，不引入任何色相。 */
+[data-theme="apple-midnight"] {
+  --bg:            #000000;  /* surfaceBlack */
+  --surface:       rgba(255,255,255,.06);
+  --surface-raised:rgba(255,255,255,.10);
+  --hairline:      rgba(255,255,255,.14);
+  --text:          #FFFFFF;  /*               21.00:1 AAA */
+  --text-secondary:#A0A0A5;  /*                8.07:1 AAA */
+  --accent:        #C9CEDB;  /* 月白           13.33:1 AAA */
+  --on-accent:     #000000;
+  --scrim:         rgba(0,0,0,.60);
+  --success:       #30D158;
+  --danger:        #FF453A;
+}
